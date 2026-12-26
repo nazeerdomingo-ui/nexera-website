@@ -1,33 +1,26 @@
 @import "tailwindcss";
 
-/* NexEra site palette: first light over Table Mountain.
-   Deep ocean carries the hero and closing bands, white and foam carry the
-   reading, and sun gold is used for one job only: the action to take. */
+/* NexEra site palette, taken from a clear summer midday in Cape Town:
+   sky, ocean, beach sand and sun. No near-black grounds anywhere.
+   Sun yellow has one job: the action to take. */
 @theme {
-  --color-ink: #06222b;        /* headings, footer */
-  --color-body: #44606a;       /* body text on light */
-  --color-deep: #07323d;       /* hero ground */
-  --color-deep-2: #0c424e;     /* outer glow, raised shapes on deep */
-  --color-sea: #0d6068;        /* links and icons on light */
-  --color-pale: #bfe0dd;       /* secondary text on deep */
-  --color-foam: #eaf5f3;       /* soft section ground */
-  --color-line: #d2e4e2;       /* hairlines */
-  --color-sun: #ffb84d;        /* the action colour */
-  --color-sun-2: #ffc873;
-  --color-coral: #ff7f5c;      /* small sparks only */
+  --color-ink: #0b3350;        /* headings */
+  --color-body: #40586a;       /* body text */
+  --color-ocean: #0b69a0;      /* solid colour blocks, active states */
+  --color-sea: #0a7189;        /* links and icons */
+  --color-sky: #e6f4fc;        /* pale sky ground */
+  --color-sand: #fdf4e3;       /* beach ground */
+  --color-line: #cfe2ee;       /* hairlines */
+  --color-sun: #ffc53d;        /* the action colour */
+  --color-sun-2: #ffd36b;
 
   --font-display: var(--font-display-face), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 
-  --animate-sunrise: sunrise 2.2s cubic-bezier(0.16, 0.8, 0.24, 1) both;
-  --animate-twinkle: twinkle 4.5s ease-in-out infinite;
-  @keyframes sunrise {
-    from { transform: translateY(150px); }
-    to { transform: none; }
-  }
-  @keyframes twinkle {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.3; }
+  --animate-nudge: nudge 1.8s ease-in-out infinite;
+  @keyframes nudge {
+    0%, 100% { transform: none; }
+    50% { transform: translateY(5px); }
   }
 }
 
@@ -40,7 +33,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 ::selection { background: var(--color-sun); color: var(--color-ink); }
-:focus-visible { outline: 3px solid var(--color-coral); outline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 3px; }
 
 @utility font-display {
   font-family: var(--font-display);
@@ -63,16 +56,11 @@ body {
   color: var(--color-ink);
   &:hover { background: var(--color-sun-2); }
 }
-@utility btn-clear {
-  border: 1.5px solid rgb(191 224 221 / 0.55);
-  color: #fff;
-  &:hover { border-color: #fff; background: rgb(255 255 255 / 0.08); }
-}
 @utility btn-line {
-  border: 1.5px solid #9cc4c1;
+  border: 1.5px solid #9cc3d6;
   color: var(--color-sea);
   background: #fff;
-  &:hover { border-color: var(--color-sea); background: var(--color-foam); }
+  &:hover { border-color: var(--color-sea); background: var(--color-sky); }
 }
 @utility card {
   background: #fff;

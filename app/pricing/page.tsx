@@ -61,7 +61,7 @@ export default function PricingPage() {
     <>
       <Nav />
       <main>
-        <PageHeader title="Simple, transparent pricing" subtitle="Cancel anytime. Paid plans include an annual service fee, shown on each plan." />
+        <PageHeader photo="beach" title="Simple, transparent pricing" subtitle="Cancel anytime. Paid plans include an annual service fee, shown on each plan." />
 
         <section className="py-20 sm:py-24">
           <div className="max-w-6xl mx-auto px-5 sm:px-6">
@@ -69,17 +69,17 @@ export default function PricingPage() {
             <p className="text-lg max-w-2xl mb-10 leading-relaxed">Choose the plan that fits your business. All plans include full access to NexEra&apos;s payroll and people management features.</p>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 items-stretch">
               {plans.map((plan) => (
-                <div key={plan.name} className={`p-6 flex flex-col rounded-2xl ${plan.popular ? "bg-deep text-pale" : "card"}`}>
+                <div key={plan.name} className={`p-6 flex flex-col rounded-2xl ${plan.popular ? "bg-ocean text-[#e3f2fb]" : "card"}`}>
                   <div className="min-h-7 mb-3">
-                    {(plan.popular || plan.trial) && <span className={`text-sm font-semibold px-2.5 py-1 rounded-full whitespace-nowrap ${plan.popular ? "bg-sun text-ink" : "bg-foam text-sea"}`}>{plan.popular ? "Most popular" : "30 days free"}</span>}
+                    {(plan.popular || plan.trial) && <span className={`text-sm font-semibold px-2.5 py-1 rounded-full whitespace-nowrap ${plan.popular ? "bg-sun text-ink" : "bg-sky text-ocean"}`}>{plan.popular ? "Most popular" : "30 days free"}</span>}
                   </div>
                   <div className={`font-display font-semibold text-lg mb-1 ${plan.popular ? "text-white" : "text-ink"}`}>{plan.name}</div>
                   <div className={`font-display text-3xl font-bold mb-2 whitespace-nowrap ${plan.popular ? "text-white" : "text-ink"}`}>
-                    {plan.price}{plan.price !== "Custom" && <span className={`text-base font-normal tracking-normal ${plan.popular ? "text-pale" : "text-body"}`}>/mo</span>}
+                    {plan.price}{plan.price !== "Custom" && <span className={`text-base font-normal tracking-normal ${plan.popular ? "text-[#e3f2fb]" : "text-body"}`}>/mo</span>}
                   </div>
                   <div className="text-[15px] mb-1">{plan.employees}</div>
                   <div className="text-sm mb-5 min-h-10">{plan.trial ? plan.annualFee : <>Annual service fee:<br />{plan.annualFee}</>}</div>
-                  <ul className={`space-y-2.5 flex-1 border-t pt-5 ${plan.popular ? "border-white/15" : "border-line"}`}>
+                  <ul className={`space-y-2.5 flex-1 border-t pt-5 ${plan.popular ? "border-white/30" : "border-line"}`}>
                     {plan.features.map((f) => (
                       <li key={f} className="text-[15px] flex items-start gap-2">
                         <Icon name="check" className={`w-4 h-4 mt-1 shrink-0 ${plan.popular ? "text-sun" : "text-sea"}`} />{f}
@@ -94,7 +94,7 @@ export default function PricingPage() {
         </section>
 
         {/* Add-ons */}
-        <section className="py-20 sm:py-24 bg-foam">
+        <section className="py-20 sm:py-24 bg-sand">
           <div className="max-w-6xl mx-auto px-5 sm:px-6 grid grid-cols-1 lg:grid-cols-[1fr_1.4fr] gap-10 lg:gap-16 items-center">
             <div>
               <h2 className="font-display text-3xl sm:text-4xl font-bold text-ink mb-4">Add-ons</h2>
@@ -134,7 +134,7 @@ export default function PricingPage() {
             </div>
 
             <div className="card overflow-hidden mb-6">
-              <div className="grid grid-cols-3 gap-3 items-center bg-deep text-white px-4 sm:px-7 py-4 text-sm sm:text-base font-semibold">
+              <div className="grid grid-cols-3 gap-3 items-center bg-ocean text-white px-4 sm:px-7 py-4 text-sm sm:text-base font-semibold">
                 <span>Company size</span><span className="text-right">Monthly fee</span><span className="text-right">Setup fee</span>
               </div>
               {outsourcingTiers.map((tier, i) => (
@@ -149,10 +149,10 @@ export default function PricingPage() {
               ))}
             </div>
 
-            <div className="rounded-2xl bg-sea text-white p-7 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-7">
+            <div className="rounded-2xl bg-sky p-7 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-7">
               <div>
-                <h3 className="font-display text-2xl font-bold mb-2">A once-off setup fee applies</h3>
-                <p className="text-[#d5ecea] max-w-xl leading-relaxed">Covers full setup, data migration, and onboarding of your employees onto the NexEra platform — see pricing by company size above. Custom quotes for 101+ employees.</p>
+                <h3 className="font-display text-2xl font-bold text-ink mb-2">A once-off setup fee applies</h3>
+                <p className="text-[#40586a] max-w-xl leading-relaxed">Covers full setup, data migration, and onboarding of your employees onto the NexEra platform — see pricing by company size above. Custom quotes for 101+ employees.</p>
               </div>
               <a href="mailto:info@nexerapayroll.co.za?subject=Payroll%20outsourcing" className="btn btn-sun shrink-0">Ask for a quote</a>
             </div>

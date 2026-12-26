@@ -24,14 +24,14 @@ export default function Nav() {
   ];
 
   return (
-    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled || open ? "bg-deep shadow-[0_6px_24px_-10px_rgba(6,34,43,0.6)]" : "bg-transparent"}`}>
+    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled || open || pathname !== "/" ? "bg-white shadow-[0_6px_24px_-12px_rgba(11,51,80,0.35)]" : "bg-transparent"}`}>
       <div className="max-w-6xl mx-auto px-5 sm:px-6 flex items-center justify-between h-18">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2.5">
           <LogoMark className="w-9 h-9" />
           <div>
             <Wordmark />
-            <div className="hidden sm:block text-xs text-pale mt-1">Payroll and People Management Systems</div>
+            <div className="hidden sm:block text-xs text-ink mt-1">Payroll and People Management Systems</div>
           </div>
         </Link>
 
@@ -39,35 +39,35 @@ export default function Nav() {
         <div className="hidden md:flex items-center gap-1">
           {links.map(({ href, label }) => (
             <Link key={href} href={href}
-              className={`text-[15px] font-medium px-3.5 py-2 rounded-full transition-colors ${pathname === href ? "text-white bg-white/10" : "text-pale hover:text-white"}`}>
+              className={`text-[15px] font-medium px-3.5 py-2 rounded-full transition-colors ${pathname === href ? "text-ocean bg-sky" : "text-ink hover:text-ocean"}`}>
               {label}
             </Link>
           ))}
           <a href="https://app.nexerapayroll.co.za/login"
-            className="btn btn-clear ml-3 !min-h-[42px] !py-1.5 !px-5 text-[15px]">
+            className="btn btn-line ml-3 !min-h-[42px] !py-1.5 !px-5 text-[15px]">
             Login
           </a>
         </div>
 
         {/* Mobile menu button */}
         <button className="md:hidden p-3 -mr-3" onClick={() => setOpen(!open)} aria-label="Menu" aria-expanded={open}>
-          <div className="w-5 h-0.5 bg-white mb-1"></div>
-          <div className="w-5 h-0.5 bg-white mb-1"></div>
-          <div className="w-5 h-0.5 bg-white"></div>
+          <div className="w-5 h-0.5 bg-ink mb-1"></div>
+          <div className="w-5 h-0.5 bg-ink mb-1"></div>
+          <div className="w-5 h-0.5 bg-ink"></div>
         </button>
       </div>
 
       {/* Mobile menu */}
       {open && (
-        <div className="md:hidden border-t border-white/10 px-5 py-4 space-y-1">
+        <div className="md:hidden border-t border-line px-5 py-4 space-y-1">
           {links.map(({ href, label }) => (
             <Link key={href} href={href} onClick={() => setOpen(false)}
-              className={`block text-base font-medium py-3 ${pathname === href ? "text-white" : "text-pale hover:text-white"}`}>
+              className={`block text-base font-medium py-3 ${pathname === href ? "text-ocean" : "text-ink hover:text-ocean"}`}>
               {label}
             </Link>
           ))}
           <a href="https://app.nexerapayroll.co.za/login"
-            className="btn btn-clear w-full mt-2">
+            className="btn btn-line w-full mt-2">
             Login
           </a>
         </div>

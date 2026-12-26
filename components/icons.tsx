@@ -11,6 +11,9 @@ const paths = {
   pie: "M21 12A9 9 0 1 1 12 3v9zm-6-8.5A9 9 0 0 1 20.5 9H15z",
   people: "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm13 10v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75",
   monitor: "M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm4 18h8m-4-4v4",
+  left: "M15 5l-7 7 7 7",
+  right: "M9 5l7 7-7 7",
+  down: "M5 9l7 7 7-7",
   arrow: "M5 12h14m-6-6 6 6-6 6",
   check: "M5 12.5 10 17 19 7",
   mail: "M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm-2 2 10 7 10-7",
@@ -34,10 +37,10 @@ export function Icon({ name, className = "w-6 h-6" }: { name: IconName; classNam
   );
 }
 
-/* Icon in a flat foam tile */
+/* Icon in a pale sky tile */
 export function IconTile({ name }: { name: IconName }) {
   return (
-    <div className="w-12 h-12 shrink-0 rounded-full flex items-center justify-center text-sea bg-foam">
+    <div className="w-12 h-12 shrink-0 rounded-full flex items-center justify-center text-ocean bg-sky">
       <Icon name={name} className="w-6 h-6" />
     </div>
   );

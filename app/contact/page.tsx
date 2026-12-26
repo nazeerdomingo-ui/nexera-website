@@ -8,7 +8,7 @@ export default function ContactPage() {
     <>
       <Nav />
       <main>
-        <PageHeader title="Contact us" subtitle="We're here to help. Reach out and we'll get back to you." />
+        <PageHeader photo="coast" title="Contact us" subtitle="We're here to help. Reach out and we'll get back to you." />
 
         <section className="py-16 sm:py-24">
           <div className="max-w-6xl mx-auto px-5 sm:px-6 grid grid-cols-1 lg:grid-cols-3 gap-5">
@@ -24,8 +24,8 @@ export default function ContactPage() {
               <p className="mb-6">+27 69 857 4895</p>
               <a href="tel:+27698574895" className="btn btn-line mt-auto">Call us</a>
             </div>
-            <div className="rounded-[1.1rem] bg-foam p-7 sm:p-8">
-              <div className="w-12 h-12 rounded-full bg-white flex items-center justify-center"><IconTile name="clock" /></div>
+            <div className="rounded-[1.1rem] bg-sand p-7 sm:p-8">
+              <IconTile name="clock" />
               <h2 className="font-display font-bold text-ink text-xl mt-5 mb-1">Office hours</h2>
               <p>Monday – Friday<br />8:00am – 5:00pm</p>
             </div>

@@ -7,12 +7,13 @@ import { CtaBand } from "@/components/brand";
 import { Icon, IconTile, type IconName } from "@/components/icons";
 
 type Feature = { title: string; desc: string; icon: IconName; addon?: boolean };
-type Group = { title: string; img: string; alt: string; items: Feature[] };
+type Group = { title: string; img: string; photo: string; alt: string; items: Feature[] };
 
 const groups: Group[] = [
   {
     title: "Pay your people, and SARS, correctly",
     img: "/screens/payroll.png",
+    photo: "/photos/blouberg-beach.jpg",
     alt: "A locked payroll run with PAYE, UIF and SDL totals",
     items: [
       { title: "PAYE, UIF & SDL", desc: "Automatic tax calculations, EMP201 returns, and IRP5/IT3(a) certificates generated and ready for eFiling.", icon: "landmark" },
@@ -24,6 +25,7 @@ const groups: Group[] = [
   {
     title: "Look after your team in one place",
     img: "/screens/employee.png",
+    photo: "/photos/atlantic-coast.jpg",
     alt: "An employee profile with salary, start date and tabs for payslips, leave and documents",
     items: [
       { title: "Leave Management", desc: "Annual, sick, and family responsibility leave — tracked, approved, and balanced automatically.", icon: "calendar" },
@@ -35,6 +37,7 @@ const groups: Group[] = [
   {
     title: "Stay in control as you grow",
     img: "/screens/reports-annual.png",
+    photo: "/photos/table-mountain.jpg",
     alt: "A 12-month payroll report with gross pay, PAYE, UIF and SDL",
     items: [
       { title: "Multi-Company", desc: "Manage multiple companies or entities from one login with fully separate data and reporting.", icon: "building" },
@@ -59,7 +62,7 @@ export default function Home() {
         <HeroCarousel />
 
         {/* Features, grouped by the job they do and shown beside the real screen */}
-        <section className="pt-20 sm:pt-28 pb-20 sm:pb-28">
+        <section id="features" className="pt-20 sm:pt-28 pb-20 sm:pb-28">
           <div className="max-w-6xl mx-auto px-5 sm:px-6">
             <div className="max-w-2xl mb-16 sm:mb-20">
               <h2 className="font-display text-3xl sm:text-5xl font-bold text-ink mb-5 leading-[1.1]">Built for South African payroll</h2>
@@ -68,11 +71,10 @@ export default function Home() {
             <div className="space-y-20 sm:space-y-28">
               {groups.map((g, i) => (
                 <div key={g.title} className="grid grid-cols-1 lg:grid-cols-2 gap-9 lg:gap-16 items-center">
-                  <div className={`relative rounded-3xl bg-foam overflow-hidden aspect-[4/3] ${i % 2 ? "lg:order-2" : ""}`}>
-                    <div className="absolute -right-16 -bottom-16 w-72 h-72 rounded-full bg-sun" />
-                    <div className="absolute -right-28 -bottom-28 w-96 h-96 rounded-full border-2 border-coral" />
-                    <div className={`absolute top-[9%] bottom-[9%] left-[7%] right-[7%] rounded-xl overflow-hidden ring-1 ring-ink/10 shadow-[0_24px_50px_-22px_rgba(6,34,43,0.5)]`}>
-                      <Image src={g.img} alt={g.alt} fill sizes="(max-width: 1024px) 100vw, 900px" className="object-cover object-[53.5%_0]" />
+                  <div className={`relative rounded-3xl bg-sky overflow-hidden aspect-[4/3] ${i % 2 ? "lg:order-2" : ""}`}>
+                    <Image src={g.photo} alt="" fill sizes="(max-width: 1024px) 200vw, 60vw" className="object-cover object-[80%_50%]" />
+                    <div className={`absolute top-[17%] bottom-[10%] left-[8%] right-[8%] rounded-xl overflow-hidden ring-1 ring-ink/10 shadow-[0_24px_50px_-22px_rgba(11,51,80,0.6)]`}>
+                      <Image src={g.img} alt={g.alt} fill sizes="(max-width: 1024px) 100vw, 900px" className="object-cover object-[67%_0]" />
                     </div>
                   </div>
                   <div>
@@ -99,18 +101,18 @@ export default function Home() {
         </section>
 
         {/* Outsourcing */}
-        <section className="bg-sea text-white">
+        <section className="bg-ocean text-white">
           <div className="max-w-6xl mx-auto px-5 sm:px-6 py-16 sm:py-20 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
             <div className="max-w-2xl">
               <h2 className="font-display text-3xl sm:text-4xl font-bold mb-4 leading-tight">Don&apos;t want to run payroll yourself?</h2>
-              <p className="text-lg text-[#d5ecea] leading-relaxed">Let NexEra manage it for you — we handle everything end to end, from R5 999 a month.</p>
+              <p className="text-lg text-[#e3f2fb] leading-relaxed">Let NexEra manage it for you — we handle everything end to end, from R5 999 a month.</p>
             </div>
-            <Link href="/pricing#outsourcing" className="btn btn-clear text-lg shrink-0">See payroll outsourcing</Link>
+            <Link href="/pricing#outsourcing" className="btn btn-line text-lg shrink-0">See payroll outsourcing</Link>
           </div>
         </section>
 
         {/* Pricing preview */}
-        <section className="py-20 sm:py-28 bg-foam">
+        <section className="py-20 sm:py-28 bg-sand">
           <div className="max-w-6xl mx-auto px-5 sm:px-6">
             <div className="max-w-2xl mb-12">
               <h2 className="font-display text-3xl sm:text-5xl font-bold text-ink mb-5 leading-[1.1]">Simple, transparent pricing</h2>
@@ -118,12 +120,12 @@ export default function Home() {
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-10">
               {previewPlans.map((plan) => (
-                <div key={plan.name} className={`p-6 rounded-2xl ${plan.popular ? "bg-deep text-pale" : "bg-white"}`}>
+                <div key={plan.name} className={`p-6 rounded-2xl ${plan.popular ? "bg-ocean text-[#e3f2fb]" : "bg-white"}`}>
                   <div className="min-h-7 mb-3">
-                    {plan.tag && <span className={`text-sm font-semibold px-2.5 py-1 rounded-full ${plan.popular ? "bg-sun text-ink" : "bg-foam text-sea"}`}>{plan.tag}</span>}
+                    {plan.tag && <span className={`text-sm font-semibold px-2.5 py-1 rounded-full ${plan.popular ? "bg-sun text-ink" : "bg-sky text-ocean"}`}>{plan.tag}</span>}
                   </div>
                   <div className={`font-display font-semibold text-lg mb-1 ${plan.popular ? "text-white" : "text-ink"}`}>{plan.name}</div>
-                  <div className={`font-display text-3xl font-bold mb-2 whitespace-nowrap ${plan.popular ? "text-white" : "text-ink"}`}>{plan.price}{plan.price !== "Custom" && <span className={`text-base font-normal tracking-normal ${plan.popular ? "text-pale" : "text-body"}`}>/mo</span>}</div>
+                  <div className={`font-display text-3xl font-bold mb-2 whitespace-nowrap ${plan.popular ? "text-white" : "text-ink"}`}>{plan.price}{plan.price !== "Custom" && <span className={`text-base font-normal tracking-normal ${plan.popular ? "text-[#e3f2fb]" : "text-body"}`}>/mo</span>}</div>
                   <div className="text-[15px]">{plan.employees}</div>
                 </div>
               ))}
