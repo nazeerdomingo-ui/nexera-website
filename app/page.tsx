@@ -3,6 +3,7 @@ import Link from "next/link";
 import Nav from "@/components/nav";
 import Footer from "@/components/footer";
 import HeroCarousel from "@/components/hero-carousel";
+import ScrollCue from "@/components/scroll-cue";
 import { CtaBand } from "@/components/brand";
 import { Icon, IconTile, type IconName } from "@/components/icons";
 
@@ -138,6 +139,7 @@ export default function Home() {
         <CtaBand title="Ready to simplify your payroll?" text="Try NexEra free for 30 days, with up to 10 employees." action="Get started today" />
       </main>
       <Footer />
+      <ScrollCue />
     </>
   );
 }

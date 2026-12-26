@@ -16,20 +16,23 @@ const slides = [
 ];
 
 const INTERVAL = 5000;
+const PICKED_INTERVAL = 8000;
 
 export default function HeroCarousel() {
   const [current, setCurrent] = useState(0);
-  const [auto, setAuto] = useState(true); // stops for good once a visitor picks a screen
-  const [hover, setHover] = useState(false);
+  const [picked, setPicked] = useState(false); // last change came from the visitor
   const touch = useRef([0, 0]); // swipe on phones
 
+  // Always moves on by itself; waits a little longer after a visitor picks a screen
   useEffect(() => {
-    if (!auto || hover || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const t = setInterval(() => setCurrent((c) => (c + 1) % slides.length), INTERVAL);
-    return () => clearInterval(t);
-  }, [auto, hover]);
+    const t = setTimeout(() => {
+      setCurrent((c) => (c + 1) % slides.length);
+      setPicked(false);
+    }, picked ? PICKED_INTERVAL : INTERVAL);
+    return () => clearTimeout(t);
+  }, [current, picked]);
 
-  const pick = (i: number) => { setCurrent((i + slides.length) % slides.length); setAuto(false); };
+  const pick = (i: number) => { setCurrent((i + slides.length) % slides.length); setPicked(true); };
   const next = (current + 1) % slides.length;
 
   return (
@@ -51,18 +54,12 @@ export default function HeroCarousel() {
             <a href="/pricing" className="btn btn-line text-lg">View pricing</a>
           </div>
         </div>
-        {/* Sits on the photo just above the screens, so it never covers a figure */}
-        <a href="#screens" aria-label="Scroll down to see the app"
-          className="absolute bottom-[calc(20vw+14px)] sm:bottom-[calc(10.5vw+18px)] left-1/2 -translate-x-1/2 flex items-center gap-2 min-h-11 pl-5 pr-4 rounded-full bg-white text-ink font-semibold text-[15px] whitespace-nowrap shadow-[0_10px_30px_-8px_rgba(11,51,80,0.5)]">
-          Scroll down<Icon name="down" className="w-5 h-5 animate-nudge" />
-        </a>
       </section>
 
       {/* The real product, resting on the bay */}
       <section id="screens" className="relative -mt-[20vw] sm:-mt-[10.5vw] px-3 sm:px-6 scroll-mt-24" aria-label="Product screens"
         onTouchStart={(e) => { touch.current = [e.touches[0].clientX, e.touches[0].clientY]; }}
-        onTouchEnd={(e) => { const t = e.changedTouches[0], d = t.clientX - touch.current[0]; if (Math.abs(d) > 50 && Math.abs(d) > 2 * Math.abs(t.clientY - touch.current[1])) pick(current + (d < 0 ? 1 : -1)); }}
-        onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}>
+        onTouchEnd={(e) => { const t = e.changedTouches[0], d = t.clientX - touch.current[0]; if (Math.abs(d) > 50 && Math.abs(d) > 2 * Math.abs(t.clientY - touch.current[1])) pick(current + (d < 0 ? 1 : -1)); }}>
         <div className="max-w-6xl mx-auto">
           <div className="relative">
           <div className="relative aspect-[360/440] sm:aspect-[1920/931] rounded-2xl overflow-hidden bg-[#f9fafb] ring-1 ring-ink/10 shadow-[0_34px_70px_-26px_rgba(11,51,80,0.6)]">
