@@ -101,4 +101,5 @@ body {
 @media (max-width: 640px) {
   .article table { font-size: 0.9375rem; }
   .article th, .article td { padding: 0.6rem 0.65rem; }
+  .article .num { font-size: 0.875rem; padding-inline: 0.4rem 0.6rem; }
 }

@@ -8,6 +8,19 @@ import { ORG_ID, SITE } from "@/lib/seo";
 
 const day = (iso: string) => new Date(iso + "T12:00:00Z").toLocaleDateString("en-ZA", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
+/* A table that scrolls sideways on small phones. `num` lists the columns that hold amounts. */
+export function GuideTable({ head, rows, num = [] }: { head: string[]; rows: React.ReactNode[][]; num?: number[] }) {
+  const cls = (i: number) => (num.includes(i) ? "num" : undefined);
+  return (
+    <div className="table-wrap">
+      <table>
+        <thead><tr>{head.map((h, i) => <th key={h} className={cls(i)}>{h}</th>)}</tr></thead>
+        <tbody>{rows.map((r, y) => <tr key={y}>{r.map((c, i) => <td key={i} className={cls(i)}>{c}</td>)}</tr>)}</tbody>
+      </table>
+    </div>
+  );
+}
+
 /* Shared frame for every guide: header, date, article text, sources and other guides */
 export default function GuidePage({ guide, intro, sources, children }: { guide: Guide; intro: string; sources: [string, string][]; children: React.ReactNode }) {
   const org = { "@type": "Organization", "@id": ORG_ID, name: "NexEra", url: SITE };
@@ -33,11 +46,13 @@ export default function GuidePage({ guide, intro, sources, children }: { guide: 
           {children}
           <h2>Sources</h2>
           <ul>{sources.map(([label, href]) => <li key={href}><a href={href}>{label}</a></li>)}</ul>
-          <p className="text-[15px]">This guide is general information, checked on {day(guide.published)}. It is not tax advice for your own situation. Rates and dates can change, so confirm them with SARS.</p>
+          <p className="text-[15px]">This guide is general information, checked on {day(guide.published)}. It is not tax or legal advice for your own situation. Rates, dates and laws can change, so confirm them with {guide.topic === "tax" ? "SARS" : "the Department of Employment and Labour"}.</p>
           <h2>More guides</h2>
           <ul>
-            {guides.filter((g) => g.path !== guide.path).map((g) => <li key={g.path}><Link href={g.path}>{g.title}</Link></li>)}
+            {guides.filter((g) => g.path !== guide.path && g.topic === guide.topic).map((g) => <li key={g.path}><Link href={g.path}>{g.title}</Link></li>)}
+            <li><Link href="/salary-calculator">Salary calculator for South Africa</Link></li>
             <li><Link href="/payslip-template">Free payslip template for South Africa (Excel)</Link></li>
+            <li><Link href="/guides">See all payroll guides</Link></li>
           </ul>
         </article>
         <CtaBand title="Let NexEra do the sums" text="Try our payroll software free for 30 days, with up to 10 employees, or ask us to run your payroll for you." action="Get started today" />
