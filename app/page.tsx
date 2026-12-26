@@ -44,13 +44,12 @@ const business = {
 };
 
 type Feature = { title: string; desc: string; icon: IconName; addon?: boolean };
-type Group = { title: string; img: string; photo: string; alt: string; items: Feature[] };
+type Group = { title: string; img: string; alt: string; items: Feature[] };
 
 const groups: Group[] = [
   {
     title: "Pay your people, and SARS, correctly",
-    img: "/screens/payroll.png",
-    photo: "/photos/blouberg-beach.jpg",
+    img: "/screens/phone/payroll.png",
     alt: "A locked payroll run with PAYE, UIF and SDL totals",
     items: [
       { title: "PAYE, UIF & SDL", desc: "Automatic tax calculations, EMP201 returns, and IRP5/IT3(a) certificates generated and ready for eFiling.", icon: "landmark" },
@@ -61,8 +60,7 @@ const groups: Group[] = [
   },
   {
     title: "Look after your team in one place",
-    img: "/screens/employee.png",
-    photo: "/photos/atlantic-coast.jpg",
+    img: "/screens/phone/employee.png",
     alt: "An employee profile with salary, start date and tabs for payslips, leave and documents",
     items: [
       { title: "Leave Management", desc: "Annual, sick, and family responsibility leave — tracked, approved, and balanced automatically.", icon: "calendar" },
@@ -73,8 +71,7 @@ const groups: Group[] = [
   },
   {
     title: "Stay in control as you grow",
-    img: "/screens/reports-annual.png",
-    photo: "/photos/table-mountain.jpg",
+    img: "/screens/phone/reports-annual.png",
     alt: "A 12-month payroll report with gross pay, PAYE, UIF and SDL",
     items: [
       { title: "Multi-Company", desc: "Manage multiple companies or entities from one login with fully separate data and reporting.", icon: "building" },
@@ -103,12 +100,8 @@ export default function Home() {
             <div className="space-y-20 sm:space-y-28">
               {groups.map((g, i) => (
                 <div key={g.title} className="grid grid-cols-1 lg:grid-cols-2 gap-9 lg:gap-16 items-center">
-                  <div className={`relative rounded-3xl bg-sky overflow-hidden aspect-[5/7] sm:aspect-[4/3] ${i % 2 ? "lg:order-2" : ""}`}>
-                    <Image src={g.photo} alt="" fill sizes="(max-width: 1024px) 200vw, 60vw" className="object-cover object-[80%_50%]" />
-                    <div className={`absolute top-[17%] bottom-[10%] left-[8%] right-[8%] rounded-xl overflow-hidden ring-1 ring-ink/10 shadow-[0_24px_50px_-22px_rgba(11,51,80,0.6)]`}>
-                      <Image src={g.img.replace("/screens/", "/screens/phone/")} alt={g.alt} fill sizes="90vw" className="object-cover object-top sm:hidden" />
-                      <Image src={g.img} alt={g.alt} fill sizes="(max-width: 1024px) 100vw, 900px" className="object-cover object-[67%_0] hidden sm:block" />
-                    </div>
+                  <div className={`w-full max-w-[30rem] mx-auto rounded-2xl overflow-hidden border border-line shadow-[0_30px_60px_-30px_rgba(11,51,80,0.35)] ${i % 2 ? "lg:order-2" : ""}`}>
+                    <Image src={g.img} alt={g.alt} width={1080} height={1320} sizes="(max-width: 640px) 92vw, 480px" className="block w-full h-auto" />
                   </div>
                   <div>
                     <h3 className="font-display text-2xl sm:text-3xl font-bold text-ink mb-7 leading-tight">{g.title}</h3>
