@@ -33,7 +33,7 @@ const slides = [
   },
   {
     type: "screen" as const,
-    src: "/screens/reports.png",
+    src: "/screens/reports-annual.png",
     label: "SARS Compliance Reports",
     caption: "EMP201, EMP501, IRP5 certificates, and 12-month reports — always submission-ready.",
   },
