@@ -8,6 +8,7 @@ const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-displa
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
+  verification: { google: "nag3ZE2fxfMNgkrsag93UjCoD9dHjiAiJVlp7u0-Zjo" },
   title: "NexEra - Payroll and People Management Systems",
 };
 
