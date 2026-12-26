@@ -6,13 +6,6 @@ const links = [
   ["/guides", "Payroll guides"], ["/salary-calculator", "Salary calculator"], ["/payslip-template", "Free payslip template"], ["/about", "About"], ["/contact", "Contact"],
 ];
 
-/* Attribution required by the photo licences */
-const credits = [
-  ["Olga Ernst", "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Table_Bay,_Cape_Town.jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0"],
-  ["SkyPixels", "https://commons.wikimedia.org/wiki/File:Bloubergdtand.jpg", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0"],
-  ["warrenski", "https://commons.wikimedia.org/wiki/File:Cape_Town_(2158540867).jpg", "CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0"],
-];
-
 export default function Footer() {
   return (
     <footer className="bg-white border-t border-line pt-16 pb-8">
@@ -42,15 +35,8 @@ export default function Footer() {
             </div>
           </div>
         </div>
-        <div className="border-t border-line pt-6 text-sm flex flex-col md:flex-row justify-between gap-3">
-          <p>
-          © {new Date().getFullYear()} NexEra Payroll. All rights reserved.</p>
-          <p>
-            Photos (cropped):{" "}
-            {credits.map(([who, href, lic, licHref], i) => (
-              <span key={href}>{i > 0 && ", "}<a href={href} className="underline underline-offset-2 hover:text-ocean">{who}</a> <a href={licHref} className="underline underline-offset-2 hover:text-ocean">{lic}</a></span>
-            ))}
-          </p>
+        <div className="border-t border-line pt-6 text-sm">
+          <p>© {new Date().getFullYear()} NexEra Payroll. All rights reserved.</p>
         </div>
       </div>
     </footer>

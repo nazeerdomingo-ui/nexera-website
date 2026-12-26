@@ -17,6 +17,12 @@ const reasons: { title: string; desc: string; icon: IconName }[] = [
   { title: "Affordable", desc: "Plans starting from R999/month — fair pricing for businesses of all sizes.", icon: "tag" },
 ];
 
+/* The photo licences require this credit for as long as the photos are on the website */
+const credits = [
+  ["Table Mountain", "Olga Ernst", "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Table_Bay,_Cape_Town.jpg"],
+  ["Bloubergstrand", "SkyPixels", "https://commons.wikimedia.org/wiki/File:Bloubergdtand.jpg"],
+];
+
 export default function AboutPage() {
   return (
     <>
@@ -57,6 +63,14 @@ export default function AboutPage() {
             </div>
           </div>
         </section>
+
+        <p className="max-w-6xl mx-auto px-5 sm:px-6 py-6 text-sm">
+          Website photos:{" "}
+          {credits.map(([place, who, href], i) => (
+            <span key={href}>{i > 0 && ", "}{place} by <a href={href} className="underline underline-offset-2 hover:text-ocean">{who}</a></span>
+          ))}
+          . Cropped, and used under the <a href="https://creativecommons.org/licenses/by-sa/4.0" className="underline underline-offset-2 hover:text-ocean">CC BY-SA 4.0</a> licence.
+        </p>
 
         <CtaBand title="Ready to get started?" text="Try NexEra free for 30 days, with up to 10 employees." action="Get started" />
       </main>
