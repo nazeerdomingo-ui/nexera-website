@@ -43,10 +43,10 @@ export const plans: Plan[] = [
 ];
 
 export const outsourcingTiers = [
-  { employees: "1 to 10 employees", price: "R3 999", note: "per month", setupFee: "R2 999" },
-  { employees: "11 to 25 employees", price: "R6 999", note: "per month", setupFee: "R5 999" },
-  { employees: "26 to 50 employees", price: "R9 999", note: "per month", setupFee: "R8 999" },
-  { employees: "51 to 100 employees", price: "R13 999", note: "per month", setupFee: "R12 999" },
+  { employees: "1 to 10 employees", price: "R5 999", note: "per month", setupFee: "R4 999" },
+  { employees: "11 to 25 employees", price: "R8 999", note: "per month", setupFee: "R7 999" },
+  { employees: "26 to 50 employees", price: "R12 999", note: "per month", setupFee: "R11 999" },
+  { employees: "51 to 100 employees", price: "R15 999", note: "per month", setupFee: "R15 999" },
   { employees: "101 to 1 000+ employees", price: "Custom", note: "contact us for a quote", setupFee: "Custom" },
 ];
 
