@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import VisitorCounter from "@/components/visitor-counter";
 import { SITE } from "@/lib/seo";
 import "./globals.css";
 
@@ -15,7 +16,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en-ZA" className={`${inter.variable} ${jakarta.variable}`}>
-      <body className="font-sans">{children}</body>
+      <body className="font-sans">
+        {children}
+        <VisitorCounter />
+      </body>
     </html>
   );
 }
