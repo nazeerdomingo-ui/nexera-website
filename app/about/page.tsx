@@ -64,6 +64,8 @@ export default function AboutPage() {
           </div>
         </section>
 
+        <CtaBand title="Ready to get started?" text="Try NexEra free for 30 days, with up to 10 employees." action="Get started" />
+
         <p className="max-w-6xl mx-auto px-5 sm:px-6 py-6 text-sm">
           Website photos:{" "}
           {credits.map(([place, who, href], i) => (
@@ -71,8 +73,6 @@ export default function AboutPage() {
           ))}
           . Cropped, and used under the <a href="https://creativecommons.org/licenses/by-sa/4.0" className="underline underline-offset-2 hover:text-ocean">CC BY-SA 4.0</a> licence.
         </p>
-
-        <CtaBand title="Ready to get started?" text="Try NexEra free for 30 days, with up to 10 employees." action="Get started" />
       </main>
       <Footer />
     </>
