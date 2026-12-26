@@ -6,6 +6,41 @@ import HeroCarousel from "@/components/hero-carousel";
 import ScrollCue from "@/components/scroll-cue";
 import { CtaBand } from "@/components/brand";
 import { Icon, IconTile, type IconName } from "@/components/icons";
+import JsonLd from "@/components/json-ld";
+import { ORG_ID, SITE, pageMeta } from "@/lib/seo";
+
+export const metadata = pageMeta(
+  "/",
+  "Payroll Software for South African Businesses | NexEra",
+  "Run payroll online with PAYE, UIF and SDL worked out for you. Payslips, leave, EMP201 and IRP5 in one place. Free for 30 days, then from R999 a month.",
+);
+
+const business = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": ORG_ID,
+      name: "NexEra",
+      alternateName: "NexEra Payroll",
+      url: SITE,
+      logo: `${SITE}/apple-icon.png`,
+      description: "Payroll and people management software, and payroll outsourcing, for South African businesses.",
+      email: "info@nexerapayroll.co.za",
+      telephone: "+27698574895",
+      areaServed: { "@type": "Country", name: "South Africa" },
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "customer support",
+        email: "info@nexerapayroll.co.za",
+        telephone: "+27698574895",
+        hoursAvailable: { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "08:00", closes: "17:00" },
+      },
+      sameAs: ["https://www.linkedin.com/company/nexera-payroll-and-people"],
+    },
+    { "@type": "WebSite", "@id": `${SITE}/#website`, name: "NexEra", alternateName: "NexEra Payroll", url: SITE, inLanguage: "en-ZA", publisher: { "@id": ORG_ID } },
+  ],
+};
 
 type Feature = { title: string; desc: string; icon: IconName; addon?: boolean };
 type Group = { title: string; img: string; photo: string; alt: string; items: Feature[] };
@@ -58,6 +93,7 @@ const previewPlans = [
 export default function Home() {
   return (
     <>
+      <JsonLd data={business} />
       <Nav />
       <main>
         <HeroCarousel />

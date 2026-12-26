@@ -2,6 +2,13 @@ import Nav from "@/components/nav";
 import Footer from "@/components/footer";
 import { CtaBand, PageHeader } from "@/components/brand";
 import { IconTile, type IconName } from "@/components/icons";
+import { pageMeta } from "@/lib/seo";
+
+export const metadata = pageMeta(
+  "/about",
+  "About NexEra: Cloud Payroll Built in South Africa",
+  "NexEra is cloud payroll and people management software built by South Africans. See what we do, why we built it and how we support your business.",
+);
 
 const reasons: { title: string; desc: string; icon: IconName }[] = [
   { title: "SARS Compliant", desc: "Always up to date with the latest tax tables and legislative requirements.", icon: "landmark" },

@@ -2,6 +2,13 @@ import Nav from "@/components/nav";
 import Footer from "@/components/footer";
 import { PageHeader } from "@/components/brand";
 import { IconTile } from "@/components/icons";
+import { pageMeta } from "@/lib/seo";
+
+export const metadata = pageMeta(
+  "/contact",
+  "Contact NexEra: Payroll Help by Phone or Email",
+  "Talk to NexEra about payroll software or outsourcing. Email info@nexerapayroll.co.za or call +27 69 857 4895, Monday to Friday, 8am to 5pm.",
+);
 
 export default function ContactPage() {
   return (

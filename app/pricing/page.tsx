@@ -2,6 +2,14 @@ import Nav from "@/components/nav";
 import Footer from "@/components/footer";
 import { PageHeader } from "@/components/brand";
 import { Icon, IconTile, type IconName } from "@/components/icons";
+import JsonLd from "@/components/json-ld";
+import { ORG_ID, SITE, pageMeta } from "@/lib/seo";
+
+export const metadata = pageMeta(
+  "/pricing",
+  "NexEra Pricing: Payroll Plans From R999 a Month",
+  "Compare NexEra payroll plans for 1 to 200+ employees. Free for 30 days, then from R999 a month plus an annual service fee. Outsourcing from R5 999 a month.",
+);
 
 const plans = [
   {
@@ -42,6 +50,31 @@ const plans = [
     features: ["Everything in Business", "Custom development", "On-site training", "White-label options", "API access", "24/7 support"],
   },
 ];
+
+/* Built from the plans above, so the prices search engines read always match the page */
+const software = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "NexEra",
+  description: "Cloud payroll and people management software for South African businesses.",
+  url: `${SITE}/pricing`,
+  applicationCategory: "BusinessApplication",
+  operatingSystem: "Web browser",
+  publisher: { "@type": "Organization", "@id": ORG_ID, name: "NexEra", url: SITE },
+  offers: plans.filter((p) => p.price !== "Custom").map((p) => {
+    const price = p.price.replace(/\D/g, "");
+    return {
+      "@type": "Offer",
+      name: p.name,
+      description: p.trial ? `${p.employees}, free for 30 days` : `${p.employees}, plus an annual service fee of ${p.annualFee}`,
+      url: `${SITE}/pricing`,
+      price,
+      priceCurrency: "ZAR",
+      ...(!p.trial && { priceSpecification: { "@type": "UnitPriceSpecification", price, priceCurrency: "ZAR", unitCode: "MON" } }),
+    };
+  }),
+};
+
 const outsourcingTiers = [
   { employees: "1 – 10 employees", price: "R5 999", note: "per month", setupFee: "R4 999" },
   { employees: "11 – 25 employees", price: "R8 999", note: "per month", setupFee: "R7 999" },
@@ -59,6 +92,7 @@ const outsourcingSteps: { title: string; desc: string; icon: IconName }[] = [
 export default function PricingPage() {
   return (
     <>
+      <JsonLd data={software} />
       <Nav />
       <main>
         <PageHeader title="Simple, transparent pricing" subtitle="Cancel anytime. Paid plans include an annual service fee, shown on each plan." />
