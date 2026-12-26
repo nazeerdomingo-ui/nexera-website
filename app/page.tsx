@@ -7,6 +7,7 @@ import ScrollCue from "@/components/scroll-cue";
 import { CtaBand } from "@/components/brand";
 import { Icon, IconTile, type IconName } from "@/components/icons";
 import JsonLd from "@/components/json-ld";
+import { outsourcingFrom, plans } from "@/lib/prices";
 import { ORG_ID, SITE, pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta(
@@ -82,13 +83,7 @@ const groups: Group[] = [
   },
 ];
 
-const previewPlans = [
-  { name: "Free Trial", price: "R0", employees: "Up to 10 employees", tag: "30 days free" },
-  { name: "Starter", price: "R999", employees: "Up to 10 employees" },
-  { name: "Professional", price: "R1 599", employees: "Up to 50 employees", tag: "Most popular", popular: true },
-  { name: "Business", price: "R2 599", employees: "Up to 200 employees" },
-  { name: "Enterprise", price: "Custom", employees: "200+ employees" },
-];
+const previewPlans = plans.map((p) => ({ ...p, tag: p.trial ? "30 days free" : p.popular ? "Most popular" : undefined }));
 
 export default function Home() {
   return (
@@ -103,7 +98,7 @@ export default function Home() {
           <div className="max-w-6xl mx-auto px-5 sm:px-6">
             <div className="max-w-2xl mb-16 sm:mb-20">
               <h2 className="font-display text-3xl sm:text-5xl font-bold text-ink mb-5 leading-[1.1]">Built for South African payroll</h2>
-              <p className="text-lg leading-relaxed">From UIF submissions to banking files, IRP5s to contract alerts — NexEra covers every part of your payroll process.</p>
+              <p className="text-lg leading-relaxed">From UIF submissions to banking files, IRP5s to contract alerts — NexEra covers every part of your payroll process. <Link href="/payroll-software" className="text-sea font-medium underline underline-offset-4 hover:text-ocean">See our payroll software</Link>.</p>
             </div>
             <div className="space-y-20 sm:space-y-28">
               {groups.map((g, i) => (
@@ -143,9 +138,9 @@ export default function Home() {
           <div className="max-w-6xl mx-auto px-5 sm:px-6 py-16 sm:py-20 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
             <div className="max-w-2xl">
               <h2 className="font-display text-3xl sm:text-4xl font-bold mb-4 leading-tight">Don&apos;t want to run payroll yourself?</h2>
-              <p className="text-lg text-[#e3f2fb] leading-relaxed">Let NexEra manage it for you — we handle everything end to end, from R5 999 a month.</p>
+              <p className="text-lg text-[#e3f2fb] leading-relaxed">Let NexEra manage it for you — we handle everything end to end, from {outsourcingFrom} a month.</p>
             </div>
-            <Link href="/pricing#outsourcing" className="btn btn-line text-lg shrink-0">See payroll outsourcing</Link>
+            <Link href="/payroll-outsourcing" className="btn btn-line text-lg shrink-0">See payroll outsourcing</Link>
           </div>
         </section>
 
@@ -154,7 +149,7 @@ export default function Home() {
           <div className="max-w-6xl mx-auto px-5 sm:px-6">
             <div className="max-w-2xl mb-12">
               <h2 className="font-display text-3xl sm:text-5xl font-bold text-ink mb-5 leading-[1.1]">Simple, transparent pricing</h2>
-              <p className="text-lg leading-relaxed">Start free for 30 days. Paid plans from R999 a month, plus an annual service fee from R5 000.</p>
+              <p className="text-lg leading-relaxed">Start free for 30 days. Paid plans from R999 a month, plus an annual service fee from R5 000.</p>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-10">
               {previewPlans.map((plan) => (

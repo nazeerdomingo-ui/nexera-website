@@ -18,7 +18,10 @@ export default function Nav() {
 
   const links = [
     { href: "/", label: "Home" },
+    { href: "/payroll-software", label: "Software" },
+    { href: "/payroll-outsourcing", label: "Outsourcing" },
     { href: "/pricing", label: "Pricing" },
+    { href: "/guides", label: "Guides" },
     { href: "/about", label: "About" },
     { href: "/contact", label: "Contact" },
   ];
@@ -31,15 +34,15 @@ export default function Nav() {
           <LogoMark className="w-9 h-9" />
           <div>
             <Wordmark />
-            <div className="hidden sm:block text-xs text-ink mt-1">Payroll and People Management Systems</div>
+            <div className="hidden sm:block lg:hidden xl:block text-xs text-ink mt-1">Payroll and People Management Systems</div>
           </div>
         </Link>
 
         {/* Desktop links */}
-        <div className="hidden md:flex items-center gap-1">
+        <div className="hidden lg:flex items-center gap-0.5">
           {links.map(({ href, label }) => (
             <Link key={href} href={href}
-              className={`text-[15px] font-medium px-3.5 py-2 rounded-full transition-colors ${pathname === href ? "text-ocean bg-sky" : "text-ink hover:text-ocean"}`}>
+              className={`text-[15px] font-medium px-3 py-2 rounded-full transition-colors ${(pathname === href || (href !== "/" && pathname.startsWith(href + "/"))) ? "text-ocean bg-sky" : "text-ink hover:text-ocean"}`}>
               {label}
             </Link>
           ))}
@@ -50,7 +53,7 @@ export default function Nav() {
         </div>
 
         {/* Mobile menu button */}
-        <button className="md:hidden p-3 -mr-3" onClick={() => setOpen(!open)} aria-label="Menu" aria-expanded={open}>
+        <button className="lg:hidden p-3 -mr-3" onClick={() => setOpen(!open)} aria-label="Menu" aria-expanded={open}>
           <div className="w-5 h-0.5 bg-ink mb-1"></div>
           <div className="w-5 h-0.5 bg-ink mb-1"></div>
           <div className="w-5 h-0.5 bg-ink"></div>
@@ -59,10 +62,10 @@ export default function Nav() {
 
       {/* Mobile menu */}
       {open && (
-        <div className="md:hidden border-t border-line px-5 py-4 space-y-1">
+        <div className="lg:hidden border-t max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-line px-5 py-4 space-y-1">
           {links.map(({ href, label }) => (
             <Link key={href} href={href} onClick={() => setOpen(false)}
-              className={`block text-base font-medium py-3 ${pathname === href ? "text-ocean" : "text-ink hover:text-ocean"}`}>
+              className={`block text-base font-medium py-3 ${(pathname === href || (href !== "/" && pathname.startsWith(href + "/"))) ? "text-ocean" : "text-ink hover:text-ocean"}`}>
               {label}
             </Link>
           ))}
