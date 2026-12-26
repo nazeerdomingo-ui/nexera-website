@@ -9,49 +9,49 @@ const slides = [
   { type: "text" as const },
   {
     type: "screen" as const,
-    src: "/screenshots/dashboard.png",
+    src: "/screens/dashboard.png",
     label: "Payroll Dashboard",
     caption: "Real-time payroll overview — YTD gross, PAYE, net pay, and payroll trends at a glance.",
   },
   {
     type: "screen" as const,
-    src: "/screenshots/employee.png",
+    src: "/screens/employee.png",
     label: "Employee Management",
     caption: "Complete employee profiles with payslips, leave balances, documents, and cost centre allocations.",
   },
   {
     type: "screen" as const,
-    src: "/screenshots/payroll.png",
+    src: "/screens/payroll.png",
     label: "Payroll Processing",
     caption: "Run, lock, and export payroll in minutes — EFT files, GL journals, UIF, and payslips in one click.",
   },
   {
     type: "screen" as const,
-    src: "/screenshots/leave.png",
+    src: "/screens/leave.png",
     label: "Leave Management",
     caption: "Record, approve, and track annual, sick, and family responsibility leave — all in one place.",
   },
   {
     type: "screen" as const,
-    src: "/screenshots/reports.png",
+    src: "/screens/reports.png",
     label: "SARS Compliance Reports",
     caption: "EMP201, EMP501, IRP5 certificates, and 12-month reports — always submission-ready.",
   },
   {
     type: "screen" as const,
-    src: "/screenshots/audit.png",
+    src: "/screens/audit.png",
     label: "Audit Trail",
     caption: "A complete, tamper-proof log of every action performed in the system — who did what and when.",
   },
   {
     type: "screen" as const,
-    src: "/screenshots/settings.png",
+    src: "/screens/settings.png",
     label: "Company Settings",
     caption: "Set up your company, manage users, configure payroll components, departments, and cost centres.",
   },
   {
     type: "screen" as const,
-    src: "/screenshots/portal.png",
+    src: "/screens/portal.png",
     label: "Employee Self-Service Portal",
     caption: "Employees view payslips, apply for leave, and update their details — no admin needed.",
   },
@@ -140,7 +140,7 @@ export default function HeroCarousel() {
                   src={slide.src}
                   alt={slide.label}
                   width={1920}
-                  height={slide.src === "/screenshots/portal.png" ? 870 : 933}
+                  height={slide.src === "/screens/portal.png" ? 870 : 933}
                   className="max-w-full max-h-full w-auto h-auto object-contain rounded-2xl ring-1 ring-white/10 shadow-[0_40px_120px_-30px_rgba(125,112,214,0.65)]"
                   priority={current === 1}
                 />
