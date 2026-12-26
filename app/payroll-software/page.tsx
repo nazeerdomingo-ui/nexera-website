@@ -71,7 +71,7 @@ export default function PayrollSoftwarePage() {
         <section className="py-16 sm:py-20">
           <div className="article max-w-3xl mx-auto px-5 sm:px-6">
             <h2>What payroll software costs</h2>
-            <p>NexEra has a monthly price and an annual service fee. This table adds the two together, so you can compare it fairly with other payroll software.</p>
+            <p>NexEra has a monthly price and an annual service fee. This table adds the two together, so you can see the full cost.</p>
             <div className="table-wrap">
               <table>
                 <thead><tr><th>Plan</th><th className="num">Monthly price</th><th className="num">With annual fee</th><th className="num">Per employee*</th></tr></thead>
