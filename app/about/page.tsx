@@ -15,7 +15,7 @@ export default function AboutPage() {
     <>
       <Nav />
       <main>
-        <PageHeader photo="mountain" title="About NexEra" subtitle="Built by South Africans, for South African businesses." />
+        <PageHeader title="About NexEra" subtitle="Built by South Africans, for South African businesses." />
 
         <section className="py-20 sm:py-28">
           <div className="max-w-6xl mx-auto px-5 sm:px-6 grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-20">

@@ -8,7 +8,7 @@ export default function ContactPage() {
     <>
       <Nav />
       <main>
-        <PageHeader photo="coast" title="Contact us" subtitle="We're here to help. Reach out and we'll get back to you." />
+        <PageHeader title="Contact us" subtitle="We're here to help. Reach out and we'll get back to you." />
 
         <section className="py-16 sm:py-24">
           <div className="max-w-6xl mx-auto px-5 sm:px-6 grid grid-cols-1 lg:grid-cols-3 gap-5">

@@ -20,25 +20,13 @@ export function Wordmark({ size = "text-[21px]" }: { size?: string }) {
   );
 }
 
-const photos = {
-  mountain: { src: "/photos/table-mountain.jpg", alt: "Table Mountain, Lion's Head and Table Bay on a clear day", pos: "object-[38%_50%]" },
-  beach: { src: "/photos/blouberg-beach.jpg", alt: "Turquoise water at Bloubergstrand with Table Mountain on the horizon", pos: "object-right" },
-  coast: { src: "/photos/atlantic-coast.jpg", alt: "Lion's Head and Table Mountain above the Atlantic coast", pos: "object-[85%_50%]" },
-};
-export type Photo = keyof typeof photos;
-
-export function PageHeader({ title, subtitle, photo }: { title: string; subtitle: string; photo: Photo }) {
-  const p = photos[photo];
+/* Plain header for the inner pages: title and one line of text on sky */
+export function PageHeader({ title, subtitle }: { title: string; subtitle: string }) {
   return (
-    <section className="bg-sky">
-      <div className="lg:grid lg:grid-cols-2 lg:min-h-[500px]">
-        <div className="px-5 sm:px-6 pt-28 pb-10 lg:pb-0 lg:pt-18 flex flex-col justify-center lg:pl-[max(1.5rem,calc(50vw-34.5rem))] lg:pr-12">
-          <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-ink mb-5 leading-[1.08]">{title}</h1>
-          <p className="text-lg sm:text-xl max-w-md leading-relaxed">{subtitle}</p>
-        </div>
-        <div className="relative h-60 sm:h-80 lg:h-auto lg:mt-18 overflow-hidden lg:rounded-bl-[7rem]">
-          <Image src={p.src} alt={p.alt} fill priority sizes="(max-width: 1024px) 200vw, 70vw" className={`object-cover ${p.pos}`} />
-        </div>
+    <section className="bg-[linear-gradient(#bfe3f7,#e6f4fc)]">
+      <div className="max-w-4xl mx-auto px-5 sm:px-6 pt-30 sm:pt-36 pb-12 sm:pb-16 text-center">
+        <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-ink mb-4 leading-[1.08]">{title}</h1>
+        <p className="text-lg sm:text-xl text-ink max-w-3xl mx-auto leading-relaxed text-pretty">{subtitle}</p>
       </div>
     </section>
   );
@@ -46,10 +34,9 @@ export function PageHeader({ title, subtitle, photo }: { title: string; subtitle
 
 /* Closing band: a white panel over the beach, so the text is always readable */
 export function CtaBand({ title, text, action }: { title: string; text: string; action: string }) {
-  const p = photos.beach;
   return (
     <section className="relative overflow-hidden">
-      <Image src={p.src} alt={p.alt} fill sizes="(max-width: 640px) 300vw, 100vw" className={`object-cover ${p.pos}`} />
+      <Image src="/photos/blouberg-beach.jpg" alt="Turquoise water at Bloubergstrand with Table Mountain on the horizon" fill sizes="(max-width: 640px) 300vw, 100vw" className="object-cover object-right" />
       <div className="relative max-w-6xl mx-auto px-5 sm:px-6 pt-52 pb-10 sm:py-28">
         <div className="bg-white rounded-3xl p-8 sm:p-12 max-w-xl shadow-[0_30px_60px_-25px_rgba(11,51,80,0.55)]">
           <h2 className="font-display text-3xl sm:text-5xl font-bold text-ink mb-4 leading-[1.1]">{title}</h2>

@@ -61,7 +61,7 @@ export default function PricingPage() {
     <>
       <Nav />
       <main>
-        <PageHeader photo="beach" title="Simple, transparent pricing" subtitle="Cancel anytime. Paid plans include an annual service fee, shown on each plan." />
+        <PageHeader title="Simple, transparent pricing" subtitle="Cancel anytime. Paid plans include an annual service fee, shown on each plan." />
 
         <section className="py-20 sm:py-24">
           <div className="max-w-6xl mx-auto px-5 sm:px-6">
