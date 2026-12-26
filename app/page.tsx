@@ -91,7 +91,7 @@ export default function Home() {
         <HeroCarousel />
 
         {/* Features, grouped by the job they do and shown beside the real screen */}
-        <section id="features" className="pt-20 sm:pt-28 pb-20 sm:pb-28">
+        <section id="features" className="bg-sky pt-20 sm:pt-28 pb-20 sm:pb-28">
           <div className="max-w-6xl mx-auto px-5 sm:px-6">
             <div className="max-w-2xl mb-16 sm:mb-20">
               <h2 className="font-display text-3xl sm:text-5xl font-bold text-ink mb-5 leading-[1.1]">Built for South African payroll</h2>
@@ -100,14 +100,14 @@ export default function Home() {
             <div className="space-y-20 sm:space-y-28">
               {groups.map((g, i) => (
                 <div key={g.title} className="grid grid-cols-1 lg:grid-cols-2 gap-9 lg:gap-16 items-center">
-                  <div className={`w-full max-w-[30rem] mx-auto rounded-2xl overflow-hidden border border-line shadow-[0_30px_60px_-30px_rgba(11,51,80,0.35)] ${i % 2 ? "lg:order-2" : ""}`}>
+                  <div className={`w-full max-w-[30rem] mx-auto rounded-2xl overflow-hidden border border-[#a9cde0] shadow-[0_28px_50px_-20px_rgba(11,51,80,0.4)] ${i % 2 ? "lg:order-2" : ""}`}>
                     <Image src={g.img} alt={g.alt} width={1080} height={1320} sizes="(max-width: 640px) 92vw, 480px" className="block w-full h-auto" />
                   </div>
                   <div>
                     <h3 className="font-display text-2xl sm:text-3xl font-bold text-ink mb-7 leading-tight">{g.title}</h3>
                     <ul className="space-y-6">
                       {g.items.map((f) => (
-                        <li key={f.title} className="flex gap-4">
+                        <li key={f.title} className="flex gap-4 [&>:first-child]:bg-white">
                           <IconTile name={f.icon} />
                           <div>
                             <div className="font-semibold text-ink text-[17px] mb-1">
