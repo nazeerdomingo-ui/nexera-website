@@ -71,10 +71,11 @@ export default function Home() {
             <div className="space-y-20 sm:space-y-28">
               {groups.map((g, i) => (
                 <div key={g.title} className="grid grid-cols-1 lg:grid-cols-2 gap-9 lg:gap-16 items-center">
-                  <div className={`relative rounded-3xl bg-sky overflow-hidden aspect-[4/3] ${i % 2 ? "lg:order-2" : ""}`}>
+                  <div className={`relative rounded-3xl bg-sky overflow-hidden aspect-[5/7] sm:aspect-[4/3] ${i % 2 ? "lg:order-2" : ""}`}>
                     <Image src={g.photo} alt="" fill sizes="(max-width: 1024px) 200vw, 60vw" className="object-cover object-[80%_50%]" />
                     <div className={`absolute top-[17%] bottom-[10%] left-[8%] right-[8%] rounded-xl overflow-hidden ring-1 ring-ink/10 shadow-[0_24px_50px_-22px_rgba(11,51,80,0.6)]`}>
-                      <Image src={g.img} alt={g.alt} fill sizes="(max-width: 1024px) 100vw, 900px" className="object-cover object-[67%_0]" />
+                      <Image src={g.img.replace("/screens/", "/screens/phone/")} alt={g.alt} fill sizes="90vw" className="object-cover object-top sm:hidden" />
+                      <Image src={g.img} alt={g.alt} fill sizes="(max-width: 1024px) 100vw, 900px" className="object-cover object-[67%_0] hidden sm:block" />
                     </div>
                   </div>
                   <div>
