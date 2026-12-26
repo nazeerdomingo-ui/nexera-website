@@ -1,41 +1,38 @@
 import Link from "next/link";
-import { LogoMark, Rings, Wordmark } from "@/components/brand";
+import { LogoMark, Wordmark } from "@/components/brand";
+
+const links = [["/", "Home"], ["/pricing", "Pricing"], ["/about", "About"], ["/contact", "Contact"]];
 
 export default function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-ink border-t border-white/[0.06] text-silver/80 pt-16 pb-10">
-      <Rings className="w-[460px] -right-44 -bottom-56 opacity-60" />
-      <div className="relative max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 mb-12">
+    <footer className="bg-ink text-pale pt-16 pb-8">
+      <div className="max-w-6xl mx-auto px-5 sm:px-6">
+        <div className="grid grid-cols-1 md:grid-cols-[2fr_1fr_1.4fr] gap-10 mb-12">
           <div>
             <div className="flex items-center gap-3 mb-4" role="img" aria-label="NexEra Logo">
               <LogoMark className="w-11 h-11" />
-              <div>
-                <Wordmark size="text-2xl" />
-                <div className="text-[10px] text-silver/85 tracking-[0.18em] uppercase mt-1.5">Payroll and People Management Systems</div>
-              </div>
+              <Wordmark size="text-2xl" />
             </div>
-            <p className="text-sm">Payroll and People Management Systems for South African businesses.</p>
+            <p className="text-[15px] max-w-xs leading-relaxed">Payroll and People Management Systems for South African businesses.</p>
           </div>
           <div>
-            <div className="eyebrow mb-4">Quick Links</div>
-            <div className="space-y-2.5 text-sm">
-              <Link href="/" className="block hover:text-white transition-colors">Home</Link>
-              <Link href="/pricing" className="block hover:text-white transition-colors">Pricing</Link>
-              <Link href="/about" className="block hover:text-white transition-colors">About</Link>
-              <Link href="/contact" className="block hover:text-white transition-colors">Contact</Link>
+            <div className="font-display font-semibold text-white mb-3">Quick links</div>
+            <div className="text-[15px]">
+              {links.map(([href, label]) => (
+                <Link key={href} href={href} className="block py-1.5 hover:text-white transition-colors">{label}</Link>
+              ))}
             </div>
           </div>
           <div>
-            <div className="eyebrow mb-4">Contact</div>
-            <div className="space-y-2.5 text-sm">
-              <p>info@nexerapayroll.co.za</p>
-              <p>+27 69 857 4895</p>
-              <p>Mon–Fri, 8:00am – 5:00pm</p>
+            <div className="font-display font-semibold text-white mb-3">Contact</div>
+            <div className="text-[15px]">
+              <a href="mailto:info@nexerapayroll.co.za" className="block py-1.5 hover:text-white transition-colors">info@nexerapayroll.co.za</a>
+              <a href="tel:+27698574895" className="block py-1.5 hover:text-white transition-colors">+27 69 857 4895</a>
+              <p className="py-1.5">Mon–Fri, 8:00am – 5:00pm</p>
             </div>
           </div>
         </div>
-        <div className="border-t border-white/[0.06] pt-6 text-center text-xs text-silver/80">
+        <div className="border-t border-white/10 pt-6 text-sm">
           © {new Date().getFullYear()} NexEra Payroll. All rights reserved.
         </div>
       </div>

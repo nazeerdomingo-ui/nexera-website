@@ -8,39 +8,26 @@ export default function ContactPage() {
     <>
       <Nav />
       <main>
-        <PageHeader eyebrow="Contact" title="Contact Us" subtitle="We're here to help. Reach out and we'll get back to you." />
+        <PageHeader title="Contact us" subtitle="We're here to help. Reach out and we'll get back to you." />
 
-        <section className="pb-24 bg-ink">
-          <div className="max-w-xl mx-auto px-4 sm:px-6">
-            <div className="reveal card-lit p-8 sm:p-10 space-y-8">
-              <div className="flex items-start gap-5">
-                <IconTile name="mail" />
-                <div>
-                  <div className="eyebrow mb-1.5">Email</div>
-                  <div className="text-white font-medium text-lg">info@nexerapayroll.co.za</div>
-                </div>
-              </div>
-
-              <div className="h-px bg-white/[0.07]" />
-
-              <div className="flex items-start gap-5">
-                <IconTile name="phone" />
-                <div>
-                  <div className="eyebrow mb-1.5">Phone</div>
-                  <div className="text-white font-medium text-lg">+27 69 857 4895</div>
-                </div>
-              </div>
-
-              <div className="h-px bg-white/[0.07]" />
-
-              <div className="flex items-start gap-5">
-                <IconTile name="clock" />
-                <div>
-                  <div className="eyebrow mb-1.5">Office Hours</div>
-                  <div className="text-white font-medium text-lg">Monday – Friday</div>
-                  <div className="text-silver text-sm">8:00am – 5:00pm</div>
-                </div>
-              </div>
+        <section className="py-16 sm:py-24">
+          <div className="max-w-6xl mx-auto px-5 sm:px-6 grid grid-cols-1 lg:grid-cols-3 gap-5">
+            <div className="card p-7 sm:p-8 flex flex-col items-start">
+              <IconTile name="mail" />
+              <h2 className="font-display font-bold text-ink text-xl mt-5 mb-1">Email</h2>
+              <p className="mb-6 [overflow-wrap:anywhere]">info@nexerapayroll.co.za</p>
+              <a href="mailto:info@nexerapayroll.co.za?subject=NexEra%20enquiry" className="btn btn-sun mt-auto">Send an email</a>
+            </div>
+            <div className="card p-7 sm:p-8 flex flex-col items-start">
+              <IconTile name="phone" />
+              <h2 className="font-display font-bold text-ink text-xl mt-5 mb-1">Phone</h2>
+              <p className="mb-6">+27 69 857 4895</p>
+              <a href="tel:+27698574895" className="btn btn-line mt-auto">Call us</a>
+            </div>
+            <div className="rounded-[1.1rem] bg-foam p-7 sm:p-8">
+              <div className="w-12 h-12 rounded-full bg-white flex items-center justify-center"><IconTile name="clock" /></div>
+              <h2 className="font-display font-bold text-ink text-xl mt-5 mb-1">Office hours</h2>
+              <p>Monday – Friday<br />8:00am – 5:00pm</p>
             </div>
           </div>
         </section>

@@ -1,32 +1,52 @@
+import Image from "next/image";
+import Link from "next/link";
 import Nav from "@/components/nav";
 import Footer from "@/components/footer";
-import Link from "next/link";
 import HeroCarousel from "@/components/hero-carousel";
-import { Rings } from "@/components/brand";
-import { IconTile, type IconName } from "@/components/icons";
+import { CtaBand } from "@/components/brand";
+import { Icon, IconTile, type IconName } from "@/components/icons";
 
 type Feature = { title: string; desc: string; icon: IconName; addon?: boolean };
+type Group = { title: string; img: string; alt: string; items: Feature[] };
 
-const features: Feature[] = [
-  { title: "PAYE, UIF & SDL", desc: "Automatic tax calculations, EMP201 returns, and IRP5/IT3(a) certificates generated and ready for eFiling.", icon: "landmark" },
-  { title: "UIF Submissions", desc: "Generate UIF declaration files (UI-19) in the correct format for Department of Labour submission.", icon: "clipboard" },
-  { title: "Banking Payment Files", desc: "Export bank-ready payment files to pay employees directly — compatible with major South African banks.", icon: "bank" },
-  { title: "Contract Alerts", desc: "See at a glance which fixed-term contracts and probation periods are ending soon, so you never miss a renewal or end date.", icon: "bell" },
-  { title: "Leave Management", desc: "Annual, sick, and family responsibility leave — tracked, approved, and balanced automatically.", icon: "calendar" },
-  { title: "Multi-Company", desc: "Manage multiple companies or entities from one login with fully separate data and reporting.", icon: "building" },
-  { title: "Role-Based Access", desc: "Company Admin, HR Manager, Accountant, and Employee roles — each sees only what they need.", icon: "shield" },
-  { title: "Employee Document Vault", desc: "Upload and store contracts, IDs, certificates, and HR documents securely against each employee's profile.", icon: "folder" },
-  { title: "Multi Cost Centres", desc: "Allocate employees and payroll costs across multiple departments or cost centres for accurate reporting.", icon: "pie" },
-  { title: "Payroll Management Outsourcing", desc: "Don't want to run payroll yourself? Let NexEra manage it for you — we handle everything end to end.", icon: "people" },
-  { title: "Employee Self-Service Portal (SSP)", desc: "Give employees their own secure portal to view payslips, apply for leave, and download tax documents.", icon: "monitor", addon: true },
+const groups: Group[] = [
+  {
+    title: "Pay your people, and SARS, correctly",
+    img: "/screens/payroll.png",
+    alt: "A locked payroll run with PAYE, UIF and SDL totals",
+    items: [
+      { title: "PAYE, UIF & SDL", desc: "Automatic tax calculations, EMP201 returns, and IRP5/IT3(a) certificates generated and ready for eFiling.", icon: "landmark" },
+      { title: "UIF Submissions", desc: "Generate UIF declaration files (UI-19) in the correct format for Department of Labour submission.", icon: "clipboard" },
+      { title: "Banking Payment Files", desc: "Export bank-ready payment files to pay employees directly — compatible with major South African banks.", icon: "bank" },
+      { title: "Multi Cost Centres", desc: "Allocate employees and payroll costs across multiple departments or cost centres for accurate reporting.", icon: "pie" },
+    ],
+  },
+  {
+    title: "Look after your team in one place",
+    img: "/screens/employee.png",
+    alt: "An employee profile with salary, start date and tabs for payslips, leave and documents",
+    items: [
+      { title: "Leave Management", desc: "Annual, sick, and family responsibility leave — tracked, approved, and balanced automatically.", icon: "calendar" },
+      { title: "Employee Document Vault", desc: "Upload and store contracts, IDs, certificates, and HR documents securely against each employee's profile.", icon: "folder" },
+      { title: "Contract Alerts", desc: "See at a glance which fixed-term contracts and probation periods are ending soon, so you never miss a renewal or end date.", icon: "bell" },
+      { title: "Employee Self-Service Portal (SSP)", desc: "Give employees their own secure portal to view payslips, apply for leave, and download tax documents.", icon: "monitor", addon: true },
+    ],
+  },
+  {
+    title: "Stay in control as you grow",
+    img: "/screens/reports-annual.png",
+    alt: "A 12-month payroll report with gross pay, PAYE, UIF and SDL",
+    items: [
+      { title: "Multi-Company", desc: "Manage multiple companies or entities from one login with fully separate data and reporting.", icon: "building" },
+      { title: "Role-Based Access", desc: "Company Admin, HR Manager, Accountant, and Employee roles — each sees only what they need.", icon: "shield" },
+    ],
+  },
 ];
 
-const ticker = ["PAYE", "UIF", "SDL", "EMP201", "EMP501", "IRP5", "IT3(a)", "UI-19", "Bank payment files", "Leave", "Payslips", "Audit trail", "Cost centres", "Multi-company"];
-
 const previewPlans = [
-  { name: "Free Trial", price: "R0", employees: "Up to 10 employees", trial: true },
+  { name: "Free Trial", price: "R0", employees: "Up to 10 employees", tag: "30 days free" },
   { name: "Starter", price: "R999", employees: "Up to 10 employees" },
-  { name: "Professional", price: "R1 599", employees: "Up to 50 employees", popular: true },
+  { name: "Professional", price: "R1 599", employees: "Up to 50 employees", tag: "Most popular", popular: true },
   { name: "Business", price: "R2 599", employees: "Up to 200 employees" },
   { name: "Enterprise", price: "Custom", employees: "200+ employees" },
 ];
@@ -38,84 +58,81 @@ export default function Home() {
       <main>
         <HeroCarousel />
 
-        {/* Compliance ticker */}
-        <div className="relative border-y border-white/[0.06] bg-ink-2 py-5 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]">
-          <div className="flex w-max animate-marquee">
-            {[...ticker, ...ticker].map((t, i) => (
-              <span key={i} className="flex items-center gap-10 pr-10 font-display text-sm tracking-[0.2em] uppercase text-silver/80 whitespace-nowrap">
-                {t}<span className="w-1 h-1 rounded-full bg-lilac/60" />
-              </span>
-            ))}
-          </div>
-        </div>
-
-        {/* Features */}
-        <section className="relative py-24 sm:py-28 bg-ink overflow-hidden">
-          <div className="absolute right-0 top-1/3 w-[500px] h-[500px] rounded-full bg-amethyst/15 blur-[140px]" />
-          <div className="relative max-w-6xl mx-auto px-4 sm:px-6">
-            <div className="text-center mb-16 reveal">
-              <div className="eyebrow mb-4">Features</div>
-              <h2 className="font-display text-3xl sm:text-4xl font-bold text-white mb-4">Built for South African payroll</h2>
-              <p className="text-silver max-w-xl mx-auto">From UIF submissions to banking files, IRP5s to contract alerts — NexEra covers every part of your payroll process.</p>
+        {/* Features, grouped by the job they do and shown beside the real screen */}
+        <section className="pt-20 sm:pt-28 pb-20 sm:pb-28">
+          <div className="max-w-6xl mx-auto px-5 sm:px-6">
+            <div className="max-w-2xl mb-16 sm:mb-20">
+              <h2 className="font-display text-3xl sm:text-5xl font-bold text-ink mb-5 leading-[1.1]">Built for South African payroll</h2>
+              <p className="text-lg leading-relaxed">From UIF submissions to banking files, IRP5s to contract alerts — NexEra covers every part of your payroll process.</p>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-              {features.map((f) => (
-                <div key={f.title} className={`reveal relative p-7 transition-all duration-300 hover:-translate-y-1 ${f.addon ? "card-lit lg:col-span-2" : "card hover:border-lilac/40 hover:shadow-[0_20px_60px_-25px_rgba(125,112,214,0.6)]"}`}>
-                  <div className="flex items-start justify-between gap-2 mb-5">
-                    <IconTile name={f.icon} />
-                    {f.addon && <span className="text-[0.65rem] font-semibold tracking-[0.2em] uppercase text-white bg-amethyst/50 ring-1 ring-lilac/40 px-3 py-1 rounded-full whitespace-nowrap">Add-on</span>}
+            <div className="space-y-20 sm:space-y-28">
+              {groups.map((g, i) => (
+                <div key={g.title} className="grid grid-cols-1 lg:grid-cols-2 gap-9 lg:gap-16 items-center">
+                  <div className={`relative rounded-3xl bg-foam overflow-hidden aspect-[4/3] ${i % 2 ? "lg:order-2" : ""}`}>
+                    <div className="absolute -right-16 -bottom-16 w-72 h-72 rounded-full bg-sun" />
+                    <div className="absolute -right-28 -bottom-28 w-96 h-96 rounded-full border-2 border-coral" />
+                    <div className={`absolute top-[9%] bottom-[9%] left-[7%] right-[7%] rounded-xl overflow-hidden ring-1 ring-ink/10 shadow-[0_24px_50px_-22px_rgba(6,34,43,0.5)]`}>
+                      <Image src={g.img} alt={g.alt} fill sizes="(max-width: 1024px) 100vw, 900px" className="object-cover object-[53.5%_0]" />
+                    </div>
                   </div>
-                  <h3 className="font-display font-semibold text-white text-lg mb-2">{f.title}</h3>
-                  <p className="text-sm text-silver/90 leading-relaxed">{f.desc}</p>
+                  <div>
+                    <h3 className="font-display text-2xl sm:text-3xl font-bold text-ink mb-7 leading-tight">{g.title}</h3>
+                    <ul className="space-y-6">
+                      {g.items.map((f) => (
+                        <li key={f.title} className="flex gap-4">
+                          <IconTile name={f.icon} />
+                          <div>
+                            <div className="font-semibold text-ink text-[17px] mb-1">
+                              {f.title}
+                              {f.addon && <span className="ml-2 align-middle text-sm font-medium text-ink bg-sun-2 px-2.5 py-0.5 rounded-full">Add-on</span>}
+                            </div>
+                            <p className="leading-relaxed">{f.desc}</p>
+                          </div>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </div>
               ))}
             </div>
           </div>
         </section>
 
-        {/* Pricing preview: the one light section, so prices are easy to scan */}
-        <section className="relative py-24 sm:py-28 bg-mist text-ink overflow-hidden">
-          <div className="absolute left-1/2 top-0 -translate-x-1/2 w-[900px] max-w-full h-[360px] rounded-full bg-glow/25 blur-[120px]" />
-          <div className="relative max-w-6xl mx-auto px-4 sm:px-6 text-center">
-            <div className="reveal">
-              <div className="eyebrow !text-amethyst mb-4">Pricing</div>
-              <h2 className="font-display text-3xl sm:text-4xl font-bold text-ink mb-4">Simple, transparent pricing</h2>
-              <p className="text-[#55526a] mb-14">Start free for 30 days. Paid plans from R999/month. No hidden fees.</p>
+        {/* Outsourcing */}
+        <section className="bg-sea text-white">
+          <div className="max-w-6xl mx-auto px-5 sm:px-6 py-16 sm:py-20 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+            <div className="max-w-2xl">
+              <h2 className="font-display text-3xl sm:text-4xl font-bold mb-4 leading-tight">Don&apos;t want to run payroll yourself?</h2>
+              <p className="text-lg text-[#d5ecea] leading-relaxed">Let NexEra manage it for you — we handle everything end to end, from R5 999 a month.</p>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 max-w-6xl mx-auto mb-12 items-center">
+            <Link href="/pricing#outsourcing" className="btn btn-clear text-lg shrink-0">See payroll outsourcing</Link>
+          </div>
+        </section>
+
+        {/* Pricing preview */}
+        <section className="py-20 sm:py-28 bg-foam">
+          <div className="max-w-6xl mx-auto px-5 sm:px-6">
+            <div className="max-w-2xl mb-12">
+              <h2 className="font-display text-3xl sm:text-5xl font-bold text-ink mb-5 leading-[1.1]">Simple, transparent pricing</h2>
+              <p className="text-lg leading-relaxed">Start free for 30 days. Paid plans from R999 a month, plus an annual service fee from R5 000.</p>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-10">
               {previewPlans.map((plan) => (
-                <div key={plan.name} className={`reveal p-6 text-left rounded-[1.25rem] transition-all duration-300 hover:-translate-y-1 ${plan.popular ? "card-lit text-white lg:py-10" : plan.trial ? "bg-white border border-emerald-500/40 shadow-[0_12px_40px_-20px_rgba(5,150,105,0.45)]" : "bg-white border border-[#e3e0f1] shadow-[0_12px_40px_-24px_rgba(98,88,156,0.45)] hover:border-lilac"}`}>
-                  <div className={`text-[0.65rem] font-semibold tracking-[0.2em] uppercase mb-3 ${plan.popular ? "text-glow" : plan.trial ? "text-emerald-700" : "invisible"}`}>
-                    {plan.popular ? "Most Popular" : plan.trial ? "30 Days Free" : "Plan"}
+                <div key={plan.name} className={`p-6 rounded-2xl ${plan.popular ? "bg-deep text-pale" : "bg-white"}`}>
+                  <div className="min-h-7 mb-3">
+                    {plan.tag && <span className={`text-sm font-semibold px-2.5 py-1 rounded-full ${plan.popular ? "bg-sun text-ink" : "bg-foam text-sea"}`}>{plan.tag}</span>}
                   </div>
-                  <div className={`font-display font-semibold text-lg mb-2 ${plan.popular ? "text-white" : "text-ink"}`}>{plan.name}</div>
-                  <div className={`font-display text-3xl font-bold mb-1 ${plan.popular ? "text-glow" : plan.trial ? "text-emerald-700" : "text-ink"}`}>{plan.price}{plan.price !== "Custom" && <span className={`text-sm font-normal ${plan.popular ? "text-silver" : "text-[#6b6880]"}`}>/mo</span>}</div>
-                  <div className={`text-sm ${plan.popular ? "text-silver" : "text-[#55526a]"}`}>{plan.employees}</div>
+                  <div className={`font-display font-semibold text-lg mb-1 ${plan.popular ? "text-white" : "text-ink"}`}>{plan.name}</div>
+                  <div className={`font-display text-3xl font-bold mb-2 whitespace-nowrap ${plan.popular ? "text-white" : "text-ink"}`}>{plan.price}{plan.price !== "Custom" && <span className={`text-base font-normal tracking-normal ${plan.popular ? "text-pale" : "text-body"}`}>/mo</span>}</div>
+                  <div className="text-[15px]">{plan.employees}</div>
                 </div>
               ))}
             </div>
-            <Link href="/pricing" className="inline-block bg-ink text-white hover:bg-[#1d1930] font-semibold px-8 py-3.5 rounded-full transition-colors shadow-[0_14px_36px_-12px_rgba(7,6,11,0.6)]">
-              See Full Pricing
-            </Link>
+            <Link href="/pricing" className="btn btn-line">See full pricing<Icon name="arrow" className="w-5 h-5 ml-2" /></Link>
           </div>
         </section>
 
-        {/* CTA */}
-        <section className="py-24 bg-ink px-4 sm:px-6">
-          <div className="reveal relative overflow-hidden max-w-5xl mx-auto rounded-[2rem] border border-white/10 bg-gradient-to-br from-[#2a2448] via-[#171329] to-ink px-6 py-20 text-center text-white">
-            <div className="absolute left-1/2 top-0 -translate-x-1/2 w-[600px] h-[300px] rounded-full bg-amethyst-bright/30 blur-[110px]" />
-            <Rings className="w-[460px] -right-40 -bottom-60" />
-            <Rings className="w-[300px] -left-36 -top-40 opacity-50" />
-            <div className="relative max-w-2xl mx-auto">
-              <h2 className="font-display text-3xl sm:text-5xl font-bold mb-5">Ready to simplify your payroll?</h2>
-              <p className="text-haze/80 text-lg mb-10">Join South African businesses already using NexEra to manage their people and payroll.</p>
-              <a href="/contact"
-                className="bg-white text-ink hover:bg-haze font-semibold px-9 py-4 rounded-full transition-colors text-lg inline-block shadow-[0_15px_40px_-10px_rgba(255,255,255,0.35)]">
-                Get Started Today
-              </a>
-            </div>
-          </div>
-        </section>
+        <CtaBand title="Ready to simplify your payroll?" text="Try NexEra free for 30 days, with up to 10 employees." action="Get started today" />
       </main>
       <Footer />
     </>

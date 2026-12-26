@@ -1,170 +1,75 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import { useEffect, useState } from "react";
 import Image from "next/image";
-import { Rings } from "@/components/brand";
+import { Sunrise } from "@/components/brand";
 
 const slides = [
-  { type: "text" as const },
-  {
-    type: "screen" as const,
-    src: "/screens/dashboard.png",
-    label: "Payroll Dashboard",
-    caption: "Real-time payroll overview — YTD gross, PAYE, net pay, and payroll trends at a glance.",
-  },
-  {
-    type: "screen" as const,
-    src: "/screens/employee.png",
-    label: "Employee Management",
-    caption: "Complete employee profiles with payslips, leave balances, documents, and cost centre allocations.",
-  },
-  {
-    type: "screen" as const,
-    src: "/screens/payroll.png",
-    label: "Payroll Processing",
-    caption: "Run, lock, and export payroll in minutes — EFT files, GL journals, UIF, and payslips in one click.",
-  },
-  {
-    type: "screen" as const,
-    src: "/screens/leave.png",
-    label: "Leave Management",
-    caption: "Record, approve, and track annual, sick, and family responsibility leave — all in one place.",
-  },
-  {
-    type: "screen" as const,
-    src: "/screens/reports-annual.png",
-    label: "SARS Compliance Reports",
-    caption: "EMP201, EMP501, IRP5 certificates, and 12-month reports — always submission-ready.",
-  },
-  {
-    type: "screen" as const,
-    src: "/screens/audit.png",
-    label: "Audit Trail",
-    caption: "A complete, tamper-proof log of every action performed in the system — who did what and when.",
-  },
-  {
-    type: "screen" as const,
-    src: "/screens/settings.png",
-    label: "Company Settings",
-    caption: "Set up your company, manage users, configure payroll components, departments, and cost centres.",
-  },
-  {
-    type: "screen" as const,
-    src: "/screens/portal.png",
-    label: "Employee Self-Service Portal",
-    caption: "Employees view payslips, apply for leave, and update their details — no admin needed.",
-  },
+  { tab: "Dashboard", src: "/screens/dashboard.png", label: "Payroll Dashboard", caption: "Real-time payroll overview — YTD gross, PAYE, net pay, and payroll trends at a glance." },
+  { tab: "Employees", src: "/screens/employee.png", label: "Employee Management", caption: "Complete employee profiles with payslips, leave balances, documents, and cost centre allocations." },
+  { tab: "Payroll", src: "/screens/payroll.png", label: "Payroll Processing", caption: "Run, lock, and export payroll in minutes — EFT files, GL journals, UIF, and payslips in one click." },
+  { tab: "Leave", src: "/screens/leave.png", label: "Leave Management", caption: "Record, approve, and track annual, sick, and family responsibility leave — all in one place." },
+  { tab: "Reports", src: "/screens/reports-annual.png", label: "SARS Compliance Reports", caption: "EMP201, EMP501, IRP5 certificates, and 12-month reports — always submission-ready." },
+  { tab: "Audit trail", src: "/screens/audit.png", label: "Audit Trail", caption: "A complete, tamper-proof log of every action performed in the system — who did what and when." },
+  { tab: "Settings", src: "/screens/settings.png", label: "Company Settings", caption: "Set up your company, manage users, configure payroll components, departments, and cost centres." },
+  { tab: "Staff portal", src: "/screens/portal.png", label: "Employee Self-Service Portal", caption: "Employees view payslips, apply for leave, and update their details — no admin needed." },
 ];
 
-const INTERVAL = 4500;
+const INTERVAL = 5000;
 
 export default function HeroCarousel() {
   const [current, setCurrent] = useState(0);
-  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
-
-  const startTimer = () => {
-    if (timerRef.current) clearInterval(timerRef.current);
-    timerRef.current = setInterval(() => {
-      setCurrent((c) => (c + 1) % slides.length);
-    }, INTERVAL);
-  };
+  const [auto, setAuto] = useState(true); // stops for good once a visitor picks a screen
+  const [hover, setHover] = useState(false);
 
   useEffect(() => {
-    startTimer();
-    return () => { if (timerRef.current) clearInterval(timerRef.current); };
-  }, []);
+    if (!auto || hover || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = setInterval(() => setCurrent((c) => (c + 1) % slides.length), INTERVAL);
+    return () => clearInterval(t);
+  }, [auto, hover]);
 
-  const goTo = (i: number) => {
-    setCurrent(i);
-    startTimer(); // reset the timer so it counts from now
-  };
-
-  const slide = slides[current];
+  const next = (current + 1) % slides.length;
 
   return (
-    <section
-      className="relative overflow-hidden bg-ink text-white flex flex-col"
-      style={{ height: "100svh" }}
-    >
-      {/* Backdrop: grid texture, amethyst glow and the card's rings */}
-      <div className="absolute inset-0 bg-grid" />
-      <div className="absolute left-1/2 top-[38%] -translate-x-1/2 -translate-y-1/2 w-[820px] max-w-[120vw] h-[520px] rounded-full bg-amethyst/35 blur-[140px] animate-glow" />
-      <div className="absolute -left-40 top-24 w-[420px] h-[420px] rounded-full bg-lilac/10 blur-[120px]" />
-      <Rings className="w-[640px] -right-56 -bottom-72 opacity-90" />
-      <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-ink" />
-
-      {/* Slide content */}
-      <div className="relative flex-1 flex flex-col justify-center overflow-hidden pt-20">
-        <div className="max-w-6xl w-full mx-auto px-4 sm:px-6 flex flex-col items-center h-full justify-center">
-          {slide.type === "text" ? (
-            <div key="text" className="text-center animate-rise">
-              <div className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm text-haze mb-8 border border-white/10 bg-white/[0.04] backdrop-blur">
-                <span className="w-1.5 h-1.5 rounded-full bg-lilac shadow-[0_0_10px_2px_rgba(134,135,190,0.8)]" />
-                🇿🇦 Built for South African businesses
-              </div>
-              <h1 className="font-display text-4xl sm:text-6xl md:text-7xl font-bold mb-7 leading-[1.05]">
-                Payroll made simple.<br />
-                <span className="text-shine">Compliance made easy.</span>
-              </h1>
-              <p className="text-lg sm:text-xl text-silver max-w-2xl mx-auto mb-11 leading-relaxed">
-                NexEra is a cloud-based payroll and people management platform built specifically for South African businesses. SARS compliant, secure, and easy to use.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <a
-                  href="/contact"
-                  className="btn-primary font-semibold px-8 py-3.5 rounded-full text-lg"
-                >
-                  Get Started
-                </a>
-                <Link
-                  href="/pricing"
-                  className="btn-ghost font-semibold px-8 py-3.5 rounded-full text-lg"
-                >
-                  View Pricing
-                </Link>
-              </div>
-            </div>
-          ) : (
-            <div key={slide.src} className="flex flex-col items-center w-full h-full justify-center gap-5 animate-rise">
-              <div className="text-center mt-2">
-                <span className="eyebrow inline-block rounded-full px-4 py-1.5 mb-3 border border-white/10 bg-white/[0.04]">
-                  {slide.label}
-                </span>
-                <p className="text-silver text-sm sm:text-base max-w-2xl mx-auto">
-                  {slide.caption}
-                </p>
-              </div>
-              <div className="w-full max-w-5xl flex-1 min-h-0 flex items-center justify-center">
-                <Image
-                  src={slide.src}
-                  alt={slide.label}
-                  width={1920}
-                  height={slide.src === "/screens/portal.png" ? 870 : 933}
-                  className="max-w-full max-h-full w-auto h-auto object-contain rounded-2xl ring-1 ring-white/10 shadow-[0_40px_120px_-30px_rgba(125,112,214,0.65)]"
-                  priority={current === 1}
-                />
-              </div>
-            </div>
-          )}
+    <>
+      <section className="relative overflow-hidden bg-deep">
+        <Sunrise className="h-[350px] sm:h-[620px] sm:max-md:translate-x-80 md:max-lg:translate-x-64" />
+        <div className="relative max-w-6xl mx-auto px-5 sm:px-6 pt-32 sm:pt-36 pb-[390px] sm:pb-[400px]">
+          <h1 className="font-display text-[2.6rem] sm:text-6xl lg:text-7xl font-bold text-white leading-[1.04] mb-6">
+            Payroll made simple.<br />Compliance made easy.
+          </h1>
+          <p className="text-lg sm:text-xl text-pale max-w-xl sm:max-lg:max-w-md mb-9 text-pretty leading-relaxed">
+            Cloud payroll and people management built for South African businesses. SARS compliant, secure, and easy to use.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-3">
+            <a href="/contact" className="btn btn-sun text-lg">Start your free trial</a>
+            <a href="/pricing" className="btn btn-clear text-lg">View pricing</a>
+          </div>
         </div>
-      </div>
+      </section>
 
-      {/* Dots */}
-      <div className="relative flex justify-center gap-2 py-5 flex-shrink-0">
-        {slides.map((_, i) => (
-          <button
-            key={i}
-            onClick={() => goTo(i)}
-            className={`rounded-full transition-all duration-300 ${
-              i === current
-                ? "w-7 h-2 bg-gradient-to-r from-lilac to-amethyst-bright shadow-[0_0_12px_rgba(134,135,190,0.8)]"
-                : "w-2 h-2 bg-white/20 hover:bg-white/40"
-            }`}
-            aria-label={`Go to slide ${i + 1}`}
-          />
-        ))}
-      </div>
-    </section>
+      {/* The real product, straddling the mountain and the white */}
+      <section className="relative -mt-[120px] sm:-mt-[290px] px-3 sm:px-6" aria-label="Product screens"
+        onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}>
+        <div className="max-w-6xl mx-auto">
+          <div className="relative aspect-[1920/931] rounded-lg sm:rounded-2xl overflow-hidden bg-[#f9fafb] ring-1 ring-ink/10 shadow-[0_34px_70px_-26px_rgba(6,34,43,0.6)]">
+            {slides.map((s, i) => (i === current || i === next) && (
+              <Image key={s.src} src={s.src} alt={i === current ? s.label : ""} fill sizes="(max-width: 1200px) 100vw, 1152px"
+                className={`object-cover object-top transition-opacity duration-500 ${i === current ? "opacity-100" : "opacity-0"}`}
+                priority={i === 0} />
+            ))}
+          </div>
+          <div className="mt-6 flex gap-1 overflow-x-auto [scrollbar-width:none] lg:justify-center">
+            {slides.map((s, i) => (
+              <button key={s.src} onClick={() => { setCurrent(i); setAuto(false); }} aria-pressed={i === current}
+                className={`shrink-0 min-h-11 px-4 rounded-full text-[15px] font-medium transition-colors ${i === current ? "bg-deep text-white" : "text-body hover:bg-foam hover:text-sea"}`}>
+                {s.tab}
+              </button>
+            ))}
+          </div>
+          <p className="mt-4 text-center max-w-2xl mx-auto min-h-[5rem] sm:min-h-[3.25rem] leading-relaxed">{slides[current].caption}</p>
+        </div>
+      </section>
+    </>
   );
 }

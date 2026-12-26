@@ -11,6 +11,7 @@ const paths = {
   pie: "M21 12A9 9 0 1 1 12 3v9zm-6-8.5A9 9 0 0 1 20.5 9H15z",
   people: "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm13 10v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75",
   monitor: "M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm4 18h8m-4-4v4",
+  arrow: "M5 12h14m-6-6 6 6-6 6",
   check: "M5 12.5 10 17 19 7",
   mail: "M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm-2 2 10 7 10-7",
   phone: "M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z",
@@ -33,10 +34,10 @@ export function Icon({ name, className = "w-6 h-6" }: { name: IconName; classNam
   );
 }
 
-/* Icon in a softly lit tile */
+/* Icon in a flat foam tile */
 export function IconTile({ name }: { name: IconName }) {
   return (
-    <div className="w-12 h-12 shrink-0 rounded-xl flex items-center justify-center text-haze bg-gradient-to-br from-amethyst/40 to-amethyst/5 ring-1 ring-inset ring-lilac/25 shadow-[0_8px_24px_-8px_rgba(125,112,214,0.6)]">
+    <div className="w-12 h-12 shrink-0 rounded-full flex items-center justify-center text-sea bg-foam">
       <Icon name={name} className="w-6 h-6" />
     </div>
   );
