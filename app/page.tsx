@@ -12,7 +12,7 @@ import { ORG_ID, SITE, pageMeta } from "@/lib/seo";
 export const metadata = pageMeta(
   "/",
   "Payroll Software for South African Businesses | NexEra",
-  "Run payroll online with PAYE, UIF and SDL worked out for you. Payslips, leave, EMP201 and IRP5 in one place. Free for 30 days, then from R999 a month.",
+  "South Africa's premier cloud payroll platform. PAYE, UIF, payslips, leave and IRP5 in one place. Free for 30 days, then from R999 a month.",
 );
 
 const business = {
