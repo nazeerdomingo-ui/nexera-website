@@ -66,7 +66,7 @@ const groups: Group[] = [
       { title: "Leave Management", desc: "Annual, sick, and family responsibility leave — tracked, approved, and balanced automatically.", icon: "calendar" },
       { title: "Employee Document Vault", desc: "Upload and store contracts, IDs, certificates, and HR documents securely against each employee's profile.", icon: "folder" },
       { title: "Contract Alerts", desc: "See at a glance which fixed-term contracts and probation periods are ending soon, so you never miss a renewal or end date.", icon: "bell" },
-      { title: "Employee Self-Service Portal (SSP)", desc: "Give employees their own secure portal to view payslips, apply for leave, and download tax documents.", icon: "monitor", addon: true },
+      { title: "Employee Self-Service Portal (SSP)", desc: "Give employees their own secure portal to view and download payslips, check their details, and apply for leave.", icon: "monitor", addon: true },
     ],
   },
   {

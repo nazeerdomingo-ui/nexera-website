@@ -94,9 +94,9 @@ export default function PricingPage() {
                 <h3 className="font-display font-bold text-ink text-xl">Employee Self-Service Portal (SSP)</h3>
                 <div className="font-display text-ink font-bold text-3xl whitespace-nowrap">R999<span className="text-base font-normal tracking-normal text-body">/mo</span></div>
               </div>
-              <p className="leading-relaxed">Give your employees their own secure portal to view payslips, apply for leave, update personal details, and download tax documents — available on any plan.</p>
+              <p className="leading-relaxed">Give your employees their own secure portal to view and download payslips, apply for leave, and see their personal details — available on any plan.</p>
               <ul className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                {["Employee payslip access", "Leave application & approval", "Personal details update", "IRP5 & tax document downloads", "Mobile-friendly interface"].map((f) => (
+                {["Employee payslip access", "Leave application & approval", "View personal details", "Mobile-friendly interface"].map((f) => (
                   <li key={f} className="text-[15px] flex items-center gap-2"><Icon name="check" className="w-4 h-4 text-sea shrink-0" />{f}</li>
                 ))}
               </ul>

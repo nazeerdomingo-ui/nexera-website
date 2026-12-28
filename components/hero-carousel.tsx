@@ -12,7 +12,7 @@ const slides = [
   { tab: "Reports", src: "/screens/reports-annual.png", label: "SARS Compliance Reports", caption: "EMP201, EMP501, IRP5 certificates, and 12-month reports — always submission-ready." },
   { tab: "Audit trail", src: "/screens/audit.png", label: "Audit Trail", caption: "A complete, tamper-proof log of every action performed in the system — who did what and when." },
   { tab: "Settings", src: "/screens/settings.png", label: "Company Settings", caption: "Set up your company, manage users, configure payroll components, departments, and cost centres." },
-  { tab: "Staff portal", src: "/screens/portal.png", label: "Employee Self-Service Portal", caption: "Employees view payslips, apply for leave, and update their details — no admin needed." },
+  { tab: "Staff portal", src: "/screens/portal.png", label: "Employee Self-Service Portal", caption: "Employees view their payslips and details, and apply for leave themselves." },
 ];
 
 const INTERVAL = 5000;
