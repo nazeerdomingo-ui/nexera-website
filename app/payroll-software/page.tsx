@@ -24,7 +24,7 @@ const jobs: { title: string; text: string; icon: IconName }[] = [
 
 /* Monthly price with the yearly fee spread over 12 months */
 const costs = plans.filter((p) => !p.trial && p.price !== "Custom").map((p) => {
-  const staff = Number(p.employees.replace(/\D/g, ""));
+  const staff = p.maxEmployees ?? 1;
   const all = (Number(rand(p.price)) * 12 + Number(rand(p.annualFee))) / 12;
   const r = (n: number) => "R" + Math.round(n).toString().replace(/\B(?=(\d{3})+$)/g, " ");
   return { ...p, all: r(all), each: r(all / staff) };
@@ -92,15 +92,15 @@ export default function PayrollSoftwarePage() {
 
             <h2>Common questions</h2>
             <h3>Is there free payroll software in South Africa?</h3>
-            <p>You can use NexEra free for 30 days with up to 10 employees. After that you need a paid plan. SARS also offers e@syFile Employer free of charge, but it is for submitting returns to SARS, not for running your monthly payroll.</p>
+            <p>You can use any NexEra plan free for 30 days. After that you need a paid plan. SARS also offers e@syFile Employer free of charge, but it is for submitting returns to SARS, not for running your monthly payroll.</p>
             <h3>Can I use it for one employee?</h3>
-            <p>Yes. The Starter plan covers 1 to 10 employees at the same price.</p>
+            <p>Yes. The Starter plan covers 1 to 50 employees at the same price.</p>
             <h3>Do I need to know tax law?</h3>
             <p>No. You enter the salary and any changes, and NexEra applies the SARS tables. You still need to be <Link href="/guides/register-for-paye-and-uif">registered as an employer</Link>, and you submit and pay your <Link href="/guides/emp201-emp501-dates-2027">EMP201</Link> each month.</p>
           </div>
         </section>
 
-        <CtaBand title="Try it with your own team" text="Free for 30 days, with up to 10 employees." action="Start free trial" />
+        <CtaBand title="Try it with your own team" text="Free for 30 days on any plan." action="Start free trial" />
       </main>
       <Footer />
     </>

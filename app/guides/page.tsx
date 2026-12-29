@@ -39,7 +39,7 @@ export default function GuidesPage() {
             </section>
           ))}
         </div>
-        <CtaBand title="Ready to simplify your payroll?" text="Try NexEra free for 30 days, with up to 10 employees." action="Get started today" />
+        <CtaBand title="Ready to simplify your payroll?" text="Try any NexEra plan free for 30 days." action="Get started today" />
       </main>
       <Footer />
     </>

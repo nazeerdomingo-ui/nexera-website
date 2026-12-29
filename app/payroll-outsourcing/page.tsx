@@ -23,7 +23,7 @@ const service = {
   url: `${SITE}/payroll-outsourcing`,
   areaServed: { "@type": "Country", name: "South Africa" },
   provider: { "@type": "Organization", "@id": ORG_ID, name: "NexEra", url: SITE },
-  offers: outsourcingTiers.filter((t) => t.price !== "Custom").map((t) => ({
+  offers: outsourcingTiers.filter((t) => !t.quote).map((t) => ({
     "@type": "Offer",
     name: t.employees,
     description: `Plus a one time setup fee of ${t.setupFee}`,
@@ -120,7 +120,7 @@ export default function PayrollOutsourcingPage() {
 
             <h2>Common questions</h2>
             <h3>How much do payroll services cost in South Africa?</h3>
-            <p>Some payroll companies charge for each payslip, often with a minimum monthly fee. Others charge a fixed fee. NexEra charges a fixed fee by company size, from {outsourcingFrom} a month for up to 10 employees.</p>
+            <p>Some payroll companies charge for each payslip, often with a minimum monthly fee. Others charge a fixed fee. NexEra charges a fixed fee by company size, from {outsourcingFrom} a month for up to 50 employees.</p>
             <h3>Do you only work in one city?</h3>
             <p>No. Everything happens online, so your business can be in Cape Town, Johannesburg, Durban, East London or anywhere else in South Africa.</p>
             <h3>Am I still responsible to SARS?</h3>

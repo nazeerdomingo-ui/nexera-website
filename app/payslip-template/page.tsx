@@ -58,7 +58,7 @@ export default function PayslipTemplatePage() {
             <p>New to this? Read <Link href="/guides/how-to-calculate-paye">how to calculate PAYE and UIF</Link>.</p>
           </div>
         </section>
-        <CtaBand title="Skip the spreadsheet" text="Try NexEra free for 30 days, with up to 10 employees." action="Start free trial" />
+        <CtaBand title="Skip the spreadsheet" text="Try any NexEra plan free for 30 days." action="Start free trial" />
       </main>
       <Footer />
     </>

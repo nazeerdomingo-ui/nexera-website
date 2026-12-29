@@ -11,7 +11,7 @@ import { ORG_ID, SITE, pageMeta } from "@/lib/seo";
 export const metadata = pageMeta(
   "/pricing",
   "NexEra Pricing: Payroll Plans From R999 a Month",
-  `Compare NexEra payroll plans for 1 to 200+ employees. Free for 30 days, then from R999 a month plus an annual service fee. Outsourcing from ${outsourcingFrom} a month.`,
+  `Compare NexEra payroll plans for any company size. Free for 30 days on every plan, then from R999 a month plus an annual service fee. Outsourcing from ${outsourcingFrom} a month.`,
 );
 
 /* Built from the same price list, so the prices search engines read always match the page */
@@ -55,7 +55,7 @@ export default function PricingPage() {
         <section className="py-20 sm:py-24">
           <div className="max-w-6xl mx-auto px-5 sm:px-6">
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-ink mb-4">Subscription plans</h2>
-            <p className="text-lg max-w-2xl mb-10 leading-relaxed">Choose the plan that fits your business. All plans include full access to NexEra&apos;s payroll and people management features.</p>
+            <p className="text-lg max-w-2xl mb-10 leading-relaxed">Choose the plan that fits your business. Every plan starts with a 30 day free trial. All plans include full access to NexEra&apos;s payroll and people management features.</p>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 items-stretch">
               {plans.map((plan) => (
                 <div key={plan.name} className={`p-6 flex flex-col rounded-2xl ${plan.popular ? "bg-ocean text-[#e3f2fb]" : "card"}`}>
@@ -127,7 +127,7 @@ export default function PricingPage() {
             <div className="rounded-2xl bg-sky p-7 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-7">
               <div>
                 <h3 className="font-display text-2xl font-bold text-ink mb-2">A once-off setup fee applies</h3>
-                <p className="text-[#40586a] max-w-xl leading-relaxed">Covers full setup, data migration, and onboarding of your employees onto the NexEra platform — see pricing by company size above. Custom quotes for 101+ employees.</p>
+                <p className="text-[#40586a] max-w-xl leading-relaxed">Covers full setup, data migration, and onboarding of your employees onto the NexEra platform — see pricing by company size above. Custom quotes for 201+ employees.</p>
               </div>
               <a href="mailto:info@nexerapayroll.co.za?subject=Payroll%20outsourcing" className="btn btn-sun shrink-0">Ask for a quote</a>
             </div>

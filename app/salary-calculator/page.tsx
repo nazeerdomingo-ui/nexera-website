@@ -49,7 +49,7 @@ export default function SalaryCalculatorPage() {
           </ul>
           <p className="text-[15px]">The result is an estimate for general information and not tax advice.</p>
         </article>
-        <CtaBand title="Paying more than one person?" text="NexEra works out PAYE, UIF and SDL for your whole team and makes the payslips. Try it free for 30 days, with up to 10 employees." action="Get started today" />
+        <CtaBand title="Paying more than one person?" text="NexEra works out PAYE, UIF and SDL for your whole team and makes the payslips. Try any plan free for 30 days." action="Get started today" />
       </main>
       <Footer />
     </>

@@ -142,7 +142,7 @@ export default function Home() {
           <div className="max-w-6xl mx-auto px-5 sm:px-6">
             <div className="max-w-2xl mb-12">
               <h2 className="font-display text-3xl sm:text-5xl font-bold text-ink mb-5 leading-[1.1]">Simple, transparent pricing</h2>
-              <p className="text-lg leading-relaxed">Start free for 30 days. Paid plans from R999 a month, plus an annual service fee from R5 000.</p>
+              <p className="text-lg leading-relaxed">Start free for 30 days on any plan. Paid plans from R999 a month, plus an annual service fee from R5 000.</p>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-10">
               {previewPlans.map((plan) => (
@@ -160,7 +160,7 @@ export default function Home() {
           </div>
         </section>
 
-        <CtaBand title="Ready to simplify your payroll?" text="Try NexEra free for 30 days, with up to 10 employees." action="Get started today" />
+        <CtaBand title="Ready to simplify your payroll?" text="Try any NexEra plan free for 30 days." action="Get started today" />
       </main>
       <Footer />
       <ScrollCue />

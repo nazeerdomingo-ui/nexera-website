@@ -55,7 +55,7 @@ export default function GuidePage({ guide, intro, sources, children }: { guide: 
             <li><Link href="/guides">See all payroll guides</Link></li>
           </ul>
         </article>
-        <CtaBand title="Let NexEra do the sums" text="Try our payroll software free for 30 days, with up to 10 employees, or ask us to run your payroll for you." action="Get started today" />
+        <CtaBand title="Let NexEra do the sums" text="Try our payroll software free for 30 days on any plan, or ask us to run your payroll for you." action="Get started today" />
       </main>
       <Footer />
     </>

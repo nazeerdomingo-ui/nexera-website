@@ -64,7 +64,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <CtaBand title="Ready to get started?" text="Try NexEra free for 30 days, with up to 10 employees." action="Get started" />
+        <CtaBand title="Ready to get started?" text="Try any NexEra plan free for 30 days." action="Get started" />
 
         <p className="max-w-6xl mx-auto px-5 sm:px-6 py-6 text-sm">
           Website photos:{" "}
