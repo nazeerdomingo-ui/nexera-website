@@ -17,7 +17,7 @@ export function pageMeta(path: string, title: string, description: string): Meta
   return {
     title,
     description,
-    alternates: { canonical: path },
+    alternates: { canonical: path, types: { "text/plain": "/llms.txt" } },
     openGraph: { title, description, url: path, siteName: "NexEra", locale: "en_ZA", type: "website", images: [shareImage] },
     twitter: { card: "summary_large_image", title, description, images: [shareImage] },
   };

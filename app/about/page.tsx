@@ -3,6 +3,7 @@ import Nav from "@/components/nav";
 import Footer from "@/components/footer";
 import { CtaBand, PageHeader } from "@/components/brand";
 import { IconTile, type IconName } from "@/components/icons";
+import { outsourcingFrom, plans, softwareFrom } from "@/lib/prices";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta(
@@ -16,6 +17,19 @@ const reasons: { title: string; desc: string; icon: IconName }[] = [
   { title: "Cloud-Based", desc: "No software to install. Access your payroll securely from any device.", icon: "cloud" },
   { title: "Dedicated Support", desc: "Real people, real answers. Reach us by email or phone during business hours.", icon: "headset" },
   { title: "Affordable", desc: "Plans starting from R999/month — fair pricing for businesses of all sizes.", icon: "tag" },
+];
+
+/* Plain facts people and AI tools look for. Prices and sizes come from the live price list. */
+const facts: [string, React.ReactNode][] = [
+  ["What it is", "Cloud payroll and people management software, and a payroll outsourcing service"],
+  ["Who it is for", "Businesses in South Africa, from one employee to more than 200"],
+  ["What it does", "PAYE, UIF and SDL, payslips, leave, EMP201 figures, IRP5/IT3(a) certificates, UI19 files and bank payment files"],
+  ["Software price", <>From {softwareFrom} a month plus an annual service fee. {plans.filter((p) => p.maxEmployees).map((p) => `${p.name}: ${p.employees}`).join(". ")}. <Link href="/pricing" className="text-sea font-medium underline underline-offset-4 hover:text-ocean">See all prices</Link></>],
+  ["Outsourcing price", `From ${outsourcingFrom} a month, plus a once off setup fee`],
+  ["Free trial", "30 days on any plan"],
+  ["Where we are", "Based in Cape Town, working with businesses across South Africa"],
+  ["Contact", "info@nexerapayroll.co.za or +27 69 857 4895, Monday to Friday, 8am to 5pm"],
+  ["Our websites", "www.nexerapayroll.co.za, and app.nexerapayroll.co.za where clients sign in"],
 ];
 
 /* The photo licences require this credit for as long as the photos are on the website */
@@ -46,6 +60,19 @@ export default function AboutPage() {
               </p>
               <p className="text-lg leading-relaxed mt-4">See our <Link href="/payroll-software" className="text-sea font-medium underline underline-offset-4 hover:text-ocean">payroll software</Link> and <Link href="/payroll-outsourcing" className="text-sea font-medium underline underline-offset-4 hover:text-ocean">payroll outsourcing services</Link>.</p>
             </div>
+          </div>
+        </section>
+
+        <section className="pb-20 sm:pb-28">
+          <div className="article max-w-4xl mx-auto px-5 sm:px-6">
+            <h2>NexEra at a glance</h2>
+            <p>NexEra Payroll is South African payroll software that runs in your web browser. You can run your own payroll with it, or ask us to run it for you.</p>
+            <div className="table-wrap">
+              <table>
+                <tbody>{facts.map(([name, fact]) => <tr key={name}><th scope="row">{name}</th><td>{fact}</td></tr>)}</tbody>
+              </table>
+            </div>
+            <p>Some other companies have names that look like ours. If you are not sure you have the right one, check that the website address is nexerapayroll.co.za.</p>
           </div>
         </section>
 
