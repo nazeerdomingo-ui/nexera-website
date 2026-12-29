@@ -4,7 +4,7 @@ import TourVideo from "@/components/tour-video";
 import { ORG_ID, SITE, pageMeta } from "@/lib/seo";
 import { TOUR } from "@/lib/tutorial";
 
-const description = "Watch NexEra in 2 minutes: add employees, run payroll, send payslips, approve leave and prepare SARS returns, shown step by step on the real system.";
+const description = "Watch the NexEra tour: add employees, check the payroll bell, run payroll, send payslips, approve leave and prepare SARS returns, shown step by step on the real system.";
 
 export const metadata = pageMeta("/tutorial", "NexEra Tutorial: Payroll Software Video Tour", description);
 

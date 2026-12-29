@@ -4,6 +4,6 @@ export const TOUR = {
   tall: "/videos/nexera-full-tour-tall.mp4",
   posterWide: "/videos/nexera-full-tour-wide.jpg",
   posterTall: "/videos/nexera-full-tour-tall.jpg",
-  duration: "PT2M16S",
-  uploaded: "2026-12-29T12:00:00+02:00",
+  duration: "PT2M28S",
+  uploaded: "2026-12-29T20:00:00+02:00",
 };
