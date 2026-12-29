@@ -10,8 +10,8 @@ import { ORG_ID, SITE, pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta(
   "/pricing",
-  "NexEra Pricing: Payroll Plans From R999 a Month",
-  `Compare NexEra payroll plans for any company size. Free for 30 days on every plan, then from R999 a month plus an annual service fee. Outsourcing from ${outsourcingFrom} a month.`,
+  "Payroll Software Prices South Africa: From R999 | NexEra",
+  `Payroll software prices for every company size. Free for 30 days, then from R999 a month plus an annual fee. Outsourcing from ${outsourcingFrom} a month.`,
 );
 
 /* Built from the same price list, so the prices search engines read always match the page */
@@ -54,8 +54,8 @@ export default function PricingPage() {
 
         <section className="py-20 sm:py-24">
           <div className="max-w-6xl mx-auto px-5 sm:px-6">
-            <h2 className="font-display text-3xl sm:text-4xl font-bold text-ink mb-4">Subscription plans</h2>
-            <p className="text-lg max-w-2xl mb-10 leading-relaxed">Choose the plan that fits your business. Every plan starts with a 30 day free trial. All plans include full access to NexEra&apos;s payroll and people management features.</p>
+            <h2 className="font-display text-3xl sm:text-4xl font-bold text-ink mb-4">Payroll software plans</h2>
+            <p className="text-lg max-w-2xl mb-10 leading-relaxed">Choose the plan that fits your business. Every plan starts with a 30 day free trial. All plans include full access to NexEra&apos;s payroll and people management features. <Link href="/payroll-software" className="text-sea font-medium underline underline-offset-4 hover:text-ocean">See what the payroll software does</Link>.</p>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 items-stretch">
               {plans.map((plan) => (
                 <div key={plan.name} className={`p-6 flex flex-col rounded-2xl ${plan.popular ? "bg-ocean text-[#e3f2fb]" : "card"}`}>

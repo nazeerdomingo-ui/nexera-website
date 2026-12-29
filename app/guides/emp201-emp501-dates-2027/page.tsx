@@ -23,7 +23,7 @@ const dates = [
 
 export default function Page() {
   return (
-    <GuidePage guide={g} intro="The EMP201 is due by the 7th of each month. In 2027, four months have an earlier date." sources={[
+    <GuidePage guide={g} intro="The annual EMP501 is due by 31 May 2027. The EMP201 is due by the 7th of each month, and in 2027 four months have an earlier date." sources={[
       ["SARS: Completing the monthly employer declaration (EMP201)", "https://www.sars.gov.za/types-of-tax/pay-as-you-earn/completing-the-monthly-employer-declaration-emp201/"],
       ["SARS: Pay As You Earn, including EMP501 penalties", "https://www.sars.gov.za/types-of-tax/pay-as-you-earn/"],
       ["SARS: PAYE reconciliations", "https://www.sars.gov.za/types-of-tax/pay-as-you-earn/reconciliations/"],
@@ -48,7 +48,7 @@ export default function Page() {
         <li><strong>SDL</strong>: 1% of pay, if your yearly payroll is more than R500 000</li>
         <li><strong>ETI</strong>: the Employment Tax Incentive, if you claim it</li>
       </ul>
-      <p>Submit it on eFiling or e@syFile Employer. SARS does not accept it by email, by fax or on paper. Submit the EMP201 before you pay, and use the payment reference number shown on it.</p>
+      <p>Here is <Link href="/guides/submit-emp201-efiling">how to submit the EMP201 step by step</Link>, on eFiling or e@syFile Employer. SARS does not accept it by email, by fax or on paper. Submit the EMP201 before you pay, and use the payment reference number shown on it.</p>
 
       <h2>What happens if your EMP201 is late?</h2>
       <p>SARS can charge a penalty of 10% of the employees&apos; tax you paid late, plus interest. On R20 000 of PAYE, that is R2 000 before interest.</p>
@@ -64,15 +64,24 @@ export default function Page() {
       <p>The EMP501 checks that your monthly EMP201s, your payments and your employees&apos; tax certificates all agree. You submit it twice a year.</p>
       <div className="table-wrap">
         <table>
-          <thead><tr><th>EMP501</th><th>Covers</th><th>Last date in 2026</th><th>2027</th></tr></thead>
+          <thead><tr><th>EMP501</th><th>Covers</th><th>Opens</th><th>Last date</th></tr></thead>
           <tbody>
-            <tr><td><strong>Annual</strong></td><td>1 March to end of February</td><td>31 May 2026</td><td>Not announced yet</td></tr>
-            <tr><td><strong>Interim</strong></td><td>1 March to 31 August</td><td>31 October 2026</td><td>Not announced yet</td></tr>
+            <tr><td><strong>Annual 2027</strong></td><td>1 March 2026 to 28 February 2027</td><td>1 April 2027</td><td><strong>31 May 2027</strong></td></tr>
+            <tr><td><strong>Interim 2027</strong></td><td>1 March to 31 August 2027</td><td>Not announced yet</td><td>Not announced yet. In 2026 it was 31 October</td></tr>
           </tbody>
         </table>
       </div>
-      <div className="note">SARS had not published the 2027 EMP501 dates when we checked on 26 December 2026. The 2026 dates are a guide for planning, not a promise.</div>
+      <div className="note">SARS lists 1 April to 31 May 2027 for the annual EMP501, but still has to confirm it. We checked on 29 December 2026.</div>
       <p>A late EMP501 can cost 1% of your yearly PAYE for each month it is late, up to 10%.</p>
+
+      <h2>How to submit the EMP501</h2>
+      <ol>
+        <li>Import the tax certificate file from your payroll system, or type in the certificates.</li>
+        <li>Fill in what you declared and paid each month, and any ETI.</li>
+        <li>Fix any difference between the certificates, the EMP201s and the payments.</li>
+        <li>Submit it and check that SARS accepts it.</li>
+      </ol>
+      <p>Any employer can use <strong>e@syFile Employer</strong>. You can use <strong>eFiling</strong> if you have 50 certificates or fewer. SARS no longer accepts paper or discs.</p>
 
       <h3>EMP501 checklist</h3>
       <ul>
@@ -82,7 +91,7 @@ export default function Page() {
         <li>Every employee has a valid income tax number. SARS now rejects reconciliations without them.</li>
         <li>ID numbers, addresses and bank details are up to date.</li>
         <li>You have the latest version of e@syFile Employer.</li>
-        <li>After SARS accepts the EMP501, give each employee their IRP5 or IT3(a).</li>
+        <li>After SARS accepts the EMP501, give each employee their <Link href="/guides/irp5-codes">IRP5 or IT3(a)</Link>.</li>
       </ul>
       <p>Employers with five or fewer certificates can also book an appointment at a SARS branch and get help capturing them.</p>
 

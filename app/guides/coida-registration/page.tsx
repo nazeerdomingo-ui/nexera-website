@@ -49,6 +49,15 @@ export default function Page() {
       </ol>
       <p>Need help? Call the Fund on 0860 105 350 or write to cfcallcentre@labour.gov.za.</p>
 
+      <h2>COIDA for domestic workers</h2>
+      <p>If you employ a domestic worker, gardener or carer at home, you are the employer and must register. The steps are the same, with these differences:</p>
+      <ul>
+        <li>The smallest yearly amount is lower: {money(560, 0)} from 1 March 2026.</li>
+        <li>You use your own ID and home address, not company papers.</li>
+        <li>You must pay it yourself. It may not come off the worker&apos;s wage.</li>
+      </ul>
+      <p>You also need to register the worker for <Link href="/guides/register-for-paye-and-uif">UIF</Link> and give a <Link href="/domestic-worker-payslip-template">payslip</Link>.</p>
+
       <h2>What is the Return of Earnings?</h2>
       <p>Every year you tell the Fund what you paid your employees. This is the Return of Earnings, or ROE. For the 2026 season it had two parts:</p>
       <GuideTable head={["What you declare", "Period"]} rows={[
@@ -57,8 +66,8 @@ export default function Page() {
       ]} />
       <p>The 2026 season ran from 1 April to 30 June 2026. The dates for 2027 had not been announced when we checked. If you missed 2026, send the return now, because the Fund can estimate your earnings and add a <strong>10% penalty</strong>.</p>
 
-      <h2>What does COIDA cost?</h2>
-      <p>The cost is your total salaries ÷ 100 × the rate for your type of work. Office work has a lower rate than building work.</p>
+      <h2>What does COIDA cost? Tariffs and yearly amounts</h2>
+      <p>The cost is your total salaries ÷ 100 × the rate for your type of work. Office work has a lower rate than building work. These rates are called the tariffs of assessment.</p>
       <p>Example only: with salaries of {money(payroll, 0)} a year and a rate of R1.10 for every R100, you pay {money(payroll, 0)} ÷ 100 × R1.10 = <strong>{money((payroll / 100) * 1.1, 0)}</strong> for the year. Your own rate is on your assessment.</p>
       <GuideTable head={["From 1 March 2026", "Amount"]} num={[1]} rows={[
         ["Smallest yearly amount for a business", money(1621, 0)],
@@ -74,7 +83,7 @@ export default function Page() {
         <li>pay the assessment</li>
         <li>download the letter from the online service</li>
       </ol>
-      <p>The letter has an end date, so check it before every tender.</p>
+      <p>The letter has an end date, so check it before every tender. If a supplier gives you a letter and you are not sure about it, call the Fund with the registration number on it.</p>
 
       <h2>What if someone is hurt at work?</h2>
       <p>Get medical help first. Then report the accident to the Fund <strong>within 7 days</strong> of hearing about it, even if you think it was not work related.</p>

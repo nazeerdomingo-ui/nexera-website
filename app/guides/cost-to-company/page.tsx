@@ -27,6 +27,7 @@ export default function Page() {
       <h2>CTC, gross and net salary compared</h2>
       <GuideTable head={["Term", "What it means"]} rows={[
         [<strong key="a">Cost to company</strong>, "Everything the employer spends: salary, benefits and employer contributions"],
+        [<strong key="d">Basic salary</strong>, "The fixed pay only, before allowances, overtime and bonuses"],
         [<strong key="b">Gross salary</strong>, "Pay before PAYE, UIF and other deductions"],
         [<strong key="c">Net salary</strong>, "Take home pay, after all deductions"],
       ]} />
@@ -44,6 +45,13 @@ export default function Page() {
         [<strong key="c">Net salary (take home pay)</strong>, money(net)],
       ]} />
       <p>The PAYE is worked out on {money(cash + medical)}, because medical aid paid by the employer is a taxable benefit. The medical aid tax credit of {money(376, 0)} is then taken off.</p>
+
+      <h2>How to calculate cost to company from a salary</h2>
+      <p>Add everything the employer pays: <strong>CTC = gross salary + employer pension + employer medical aid + employer UIF + other benefits</strong>. For a gross salary of {money(25000, 0)} with the same benefits as above:</p>
+      <p>{money(25000, 0)} + {money(pension, 0)} + {money(medical, 0)} + {money(uif)} = <strong>{money(25000 + pension + medical + uif)}</strong> a month, or {money((25000 + pension + medical + uif) * 12)} a year.</p>
+
+      <h2>What does CTC mean in a job application?</h2>
+      <p>If a form asks for your current or expected CTC, give the value of the whole package, not your take home pay. Say if the amount is per month or per year. Your payslip shows most of it: add the employer contributions to your gross salary.</p>
 
       <h2>What is usually part of CTC?</h2>
       <ul>

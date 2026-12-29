@@ -14,6 +14,8 @@ export default function Page() {
       ["Government Gazette 42678, 2 September 2019: UIF forms, including the UI19 (PDF)", "https://www.gov.za/sites/default/files/gcis_document/201909/42678rg10981gon1131.pdf"],
       ["Department of Employment and Labour: uFiling", "https://ufiling.labour.gov.za/uif/"],
       ["SARS: Unemployment Insurance Fund", "https://www.sars.gov.za/types-of-tax/unemployment-insurance-fund/"],
+      ["Western Cape Government: Claiming unemployment insurance", "https://www.westerncape.gov.za/service/claiming-unemployment-insurance"],
+      ["Vuk'uzenzele: How to check if you qualify for UIF", "https://www.vukuzenzele.gov.za/may-workers-month-here-how-check-if-you-qualify-uif"],
     ]}>
       <p>The UI19 is the form an <strong>employer uses to declare employees to the Unemployment Insurance Fund</strong>. It is due by the <strong>7th of each month</strong> for the month before. It covers what each person earned, who started and who left. A former employee needs this record to claim UIF.</p>
 
@@ -37,13 +39,28 @@ export default function Page() {
       <GuideTable head={["Code", "Reason"]} rows={codes.flatMap((c, i) => (c ? [[<strong key={i}>{i + 1}</strong>, c]] : []))} />
       <p>Choose the true reason. It can decide if the person gets unemployment benefits. Someone who simply resigned, code 6, normally cannot claim them. Constructive dismissal, code 7, can only be decided by the CCMA, a bargaining council or the Labour Court.</p>
 
-      <h2>How to submit it</h2>
+      <h2>How to submit a UI19 online or on paper</h2>
       <ul>
         <li><strong>Online:</strong> declare on <a href="https://ufiling.labour.gov.za/uif/">uFiling</a>. This is the easiest way to keep proof.</li>
         <li><strong>From payroll:</strong> many payroll systems make a UIF declaration file that you send to the Fund.</li>
         <li><strong>On paper:</strong> hand in the form at a UIF or labour centre.</li>
       </ul>
       <p>Get the form from the Department of Employment and Labour, so that you have the latest version.</p>
+
+      <h2>What documents are needed to claim UIF?</h2>
+      <p>For unemployment benefits, the former employee normally needs:</p>
+      <ul>
+        <li>an ID document or passport</li>
+        <li>the UI19 completed by the employer</li>
+        <li>form UI2.8, which confirms the bank details and is stamped by the bank</li>
+        <li>the last six payslips</li>
+        <li>a certificate of service</li>
+        <li>proof of registration as a work seeker</li>
+      </ul>
+      <p>Claims are made on <a href="https://uifonline.labour.gov.za/uifOnline/">UIF Online</a> or at a labour centre, no longer on uFiling. Government tells people to claim within six months of stopping work, so do not wait. Someone who resigned normally cannot claim.</p>
+
+      <h2>UI19 for maternity leave</h2>
+      <p>An employee on maternity leave has not left the job. Give her a UI19 that shows her pay and the reason for the claim, code 9. She also needs form UI2.7, which shows what you still pay her during the leave, form UI2.3 to apply, the bank form UI2.8 and a medical certificate or birth certificate.</p>
 
       <h2>What to give an employee who leaves</h2>
       <ul>
@@ -52,6 +69,7 @@ export default function Page() {
         <li>the final payslip, with any <Link href="/guides/annual-leave-and-leave-pay">leave paid out</Link></li>
       </ul>
       <p>Not registered yet? See <Link href="/guides/register-for-paye-and-uif">how to register for PAYE and UIF</Link>. Also check the <Link href="/guides/notice-period">notice period</Link> before you fill in the last day.</p>
+      <p>UIF declarations are also part of our <Link href="/payroll-outsourcing">outsourced payroll services</Link>.</p>
     </GuidePage>
   );
 }

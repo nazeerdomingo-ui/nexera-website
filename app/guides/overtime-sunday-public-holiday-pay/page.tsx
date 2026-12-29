@@ -37,13 +37,13 @@ export default function Page() {
         ["Public holiday on a day off, worked", "A normal day of pay plus pay for the hours worked"],
       ]} />
 
-      <h2>Step 1: get the hourly rate from a monthly salary</h2>
+      <h2>How to calculate the hourly rate from a monthly salary</h2>
       <p>Multiply the salary by 12, divide by 52, then divide by the normal hours in a week. On {money(salary, 0)} a month:</p>
       <GuideTable head={["Normal week", "Hourly rate", "Overtime rate (1.5)", "Double rate (2)"]} num={[1, 2, 3]} rows={[45, 40].map((w) => [`${w} hours`, money(hourly(w)), money(hourly(w) * 1.5), money(hourly(w) * 2)])} />
       <p>Count only normal hours. Do not include the lunch break if it is not paid.</p>
 
-      <h2>Step 2: multiply by the hours</h2>
-      <p>These examples use {money(salary, 0)} a month and a week of 45 hours, 9 hours a day from Monday to Friday.</p>
+      <h2>How to calculate overtime pay</h2>
+      <p>Multiply the hours by the right rate. These examples use {money(salary, 0)} a month and a week of 45 hours, 9 hours a day from Monday to Friday.</p>
       <ul>
         <li><strong>6 hours of overtime:</strong> 6 × {money(h * 1.5)} = {money(6 * cent(h * 1.5))}</li>
         <li><strong>5 hours on a Sunday, not normally worked:</strong> 5 × {money(h * 2)} = {money(5 * cent(h * 2))}</li>
@@ -51,7 +51,10 @@ export default function Page() {
       </ul>
       <p>If someone works only a short time on a Sunday, they must still get at least one normal day of pay. Here that is about {money(day)}.</p>
 
-      <h2>Who does not get overtime by law?</h2>
+      <h2>What is the overtime rate for a Saturday?</h2>
+      <p>Saturday has no special rate in the Act. If the hours are on top of the normal week, they are overtime at <strong>1.5 times</strong>. If Saturday is part of the normal week, the normal rate applies. A normal week is at most 45 hours.</p>
+
+      <h2>Earnings threshold 2026: who does not get overtime by law?</h2>
       <p>The overtime and Sunday rules do not cover:</p>
       <ul>
         <li>people who earn more than <strong>{money(269600.9)} a year</strong>, which is about {money(22466.74)} a month (from 1 May 2026)</li>

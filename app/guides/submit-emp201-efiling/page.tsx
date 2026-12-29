@@ -44,6 +44,16 @@ export default function Page() {
       </ol>
       <p>You must file before you can pay. The payment reference number has 19 digits and is different for every month, so do not use last month&apos;s number.</p>
 
+      <h2>How to submit the EMP201 on e@syFile Employer</h2>
+      <ol>
+        <li>Open the latest version of e@syFile Employer and choose the EMP201 for the month.</li>
+        <li>Check the employer and contact details.</li>
+        <li>Fill in the PAYE, SDL and UIF, and ETI if you claim it.</li>
+        <li>Complete the declaration, submit it to SARS and keep the receipt.</li>
+        <li>Pay on eFiling or by EFT with the payment reference number.</li>
+      </ol>
+      <p>Do not print the form and take it to a branch. SARS does not accept EMP201s printed from e@syFile.</p>
+
       <h2>Example: adding up the amounts</h2>
       <p>A business has three employees under 65, with no medical aid, and it must pay SDL.</p>
       <GuideTable head={["", "Salary", "PAYE", "UIF (both parts)", "SDL"]} num={[1, 2, 3, 4]} rows={[
@@ -61,12 +71,21 @@ export default function Page() {
       </ul>
       <p>If it is still missing, call SARS on 0800 00 7277.</p>
 
+      <h2>What is the difference between EMP201 and EMP501?</h2>
+      <GuideTable head={["", "EMP201", "EMP501"]} rows={[
+        [<strong key="a">What it is</strong>, "Monthly return", "Reconciliation of the whole period"],
+        [<strong key="b">How often</strong>, "Every month", "Twice a year"],
+        [<strong key="c">What it shows</strong>, "Total PAYE, UIF and SDL due", "That your returns, payments and IRP5s agree"],
+        [<strong key="d">Do you pay with it?</strong>, "Yes", "Only if there is a shortfall"],
+      ]} />
+      <p>See the <Link href="/guides/emp201-emp501-dates-2027">EMP501 deadline for 2027</Link>.</p>
+
       <h2>How to fix a mistake after filing</h2>
       <p>You can revise an EMP201. Open the same month again and ask for a correction. The old amounts will be filled in, so change only what is wrong and file it again. If more tax is due, pay it at once to limit the interest. Do not add the difference to next month&apos;s return.</p>
 
       <h2>Do you file if nobody was paid?</h2>
       <p>If you are registered as an employer, file the return every month, even when the amount is zero. Keep copies for five years.</p>
-      <p>See all the <Link href="/guides/emp201-emp501-dates-2027">EMP201 due dates for 2027</Link>, or read <Link href="/guides/how-to-calculate-paye">how to calculate the PAYE</Link>.</p>
+      <p>See all the <Link href="/guides/emp201-emp501-dates-2027">EMP201 due dates for 2027</Link>, or read <Link href="/guides/how-to-calculate-paye">how to calculate the PAYE</Link>. If you would rather not file it yourself, our <Link href="/payroll-outsourcing">payroll outsourcing</Link> includes the EMP201 every month.</p>
     </GuidePage>
   );
 }

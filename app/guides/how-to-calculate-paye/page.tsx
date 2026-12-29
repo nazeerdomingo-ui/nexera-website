@@ -28,6 +28,7 @@ export default function Page() {
       ["SARS: Rates of tax for individuals", "https://www.sars.gov.za/tax-rates/income-tax/rates-of-tax-for-individuals/"],
       ["SARS: Medical tax credit rates", "https://www.sars.gov.za/tax-rates/medical-tax-credit-rates/"],
       ["SARS: Unemployment Insurance Fund", "https://www.sars.gov.za/types-of-tax/unemployment-insurance-fund/"],
+      ["SARS: UIF guide for employers", "https://www.sars.gov.za/uif-gen-01-g01-guide-for-employers-in-respect-of-the-unemployment-insurance-fund-external-guide"],
     ]}>
       <p>To calculate PAYE on a monthly salary, multiply the salary by 12, work out the tax for the year, take off the rebate, then divide by 12. On R25 000 a month, PAYE is <strong>R3 381</strong> for someone under 65 with no medical aid.</p>
 
@@ -63,6 +64,23 @@ export default function Page() {
         <li><strong>Divide by 12.</strong> R40 572 ÷ 12 = <strong>R3 381 a month</strong>.</li>
       </ol>
 
+      <h2>PAYE calculation formula</h2>
+      <p><strong>PAYE for the month = (tax on salary × 12, less the rebate, less medical credits × 12) ÷ 12</strong></p>
+      <p>There is no single PAYE percentage. The rates go from 18% to 45%, and only the part of the income above each step is taxed at the higher rate. On R25 000 a month, PAYE of R3 381 is about 13.5% of the salary.</p>
+
+      <h2>What is the tax threshold for 2027?</h2>
+      <p>Below these amounts no PAYE is due for the tax year from 1 March 2026 to 28 February 2027:</p>
+      <div className="table-wrap">
+        <table>
+          <thead><tr><th>Age</th><th className="num">Per year</th><th className="num">Per month</th></tr></thead>
+          <tbody>
+            <tr><td>Under 65</td><td className="num">R99 000</td><td className="num">R8 250.00</td></tr>
+            <tr><td>65 to 74</td><td className="num">R153 250</td><td className="num">R12 770.83</td></tr>
+            <tr><td>75 and older</td><td className="num">R171 300</td><td className="num">R14 275.00</td></tr>
+          </tbody>
+        </table>
+      </div>
+
       <h2>How to calculate UIF</h2>
       <p>UIF is 1% of the employee&apos;s pay, and you add another 1%. It stops at a salary of R17 712 a month, so the most either of you pays is <strong>R177.12</strong>.</p>
       <ul>
@@ -70,9 +88,13 @@ export default function Page() {
         <li>On R25 000: the limit applies, so R177.12 each.</li>
       </ul>
 
+      <h3>What is left out of the UIF calculation?</h3>
+      <p>UIF is not charged on commission. People who work less than 24 hours a month for you do not pay it either. Salary, overtime, bonuses and most allowances count, up to the limit.</p>
+
       <h2>How to calculate PAYE on a bonus</h2>
       <p>Do not multiply a one time bonus by 12. Add it once to the yearly income and see how much the tax goes up.</p>
       <p>For a salary of R25 000 and a bonus of R25 000, the yearly income goes from R300 000 to R325 000. All of the extra R25 000 is taxed at 26%, so the PAYE on the bonus is <strong>R6 500</strong>. PAYE for that month is R3 381 + R6 500 = R9 881.</p>
+      <p>To check another salary or bonus, use the free <Link href="/salary-calculator">PAYE and salary calculator</Link>.</p>
 
       <h2>What changes with medical aid?</h2>
       <p>If the employee belongs to a medical scheme, take a monthly credit off the PAYE: R376 for the member, R376 for the first dependant and R254 for each extra dependant.</p>

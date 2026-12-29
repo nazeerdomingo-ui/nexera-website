@@ -3,5 +3,6 @@ import { guides } from "@/lib/guides";
 import { SITE } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return ["", "/payroll-software", "/payroll-outsourcing", "/pricing", "/salary-calculator", "/payslip-template", "/guides", ...guides.map((g) => g.path), "/about", "/contact", "/privacy"].map((path) => ({ url: SITE + path }));
+  const pages = ["", "/payroll-software", "/payroll-outsourcing", "/pricing", "/salary-calculator", "/payslip-template", "/domestic-worker-payslip-template", "/guides", "/about", "/contact", "/privacy"];
+  return [...pages.map((path) => ({ url: SITE + path })), ...guides.map((g) => ({ url: SITE + g.path, lastModified: g.updated }))];
 }

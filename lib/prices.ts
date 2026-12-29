@@ -55,5 +55,5 @@ export const outsourcingTiers = [
 
 /* The free trial is offered on every plan, at that plan's size */
 export const softwareFrom = plans[1].price;
-export const outsourcingFrom = outsourcingTiers[0].price;
+export const outsourcingFrom = outsourcingTiers[0].price.replace(" ", "\u00a0"); // never splits across two lines
 export const rand = (price: string) => price.replace(/\D/g, "");

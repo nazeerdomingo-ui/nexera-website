@@ -3,7 +3,7 @@ import { LogoMark, Wordmark } from "@/components/brand";
 
 const links = [
   ["/payroll-software", "Payroll software"], ["/payroll-outsourcing", "Payroll outsourcing"], ["/pricing", "Pricing"],
-  ["/guides", "Payroll guides"], ["/salary-calculator", "Salary calculator"], ["/payslip-template", "Free payslip template"], ["/about", "About"], ["/contact", "Contact"], ["/privacy", "Privacy notice"],
+  ["/guides", "Payroll guides"], ["/salary-calculator", "Salary calculator"], ["/payslip-template", "Free payslip template"], ["/domestic-worker-payslip-template", "Domestic worker payslip"], ["/about", "About"], ["/contact", "Contact"], ["/privacy", "Privacy notice"],
 ];
 
 export default function Footer() {

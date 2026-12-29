@@ -13,7 +13,8 @@ export const metadata = pageMeta(
 
 const tools = [
   { path: "/salary-calculator", title: "Salary calculator", description: "Type in a salary and see the PAYE, UIF and take home pay for the 2026/27 tax year." },
-  { path: "/payslip-template", title: "Free payslip template (Excel)", description: "A payslip for South African employers that works out PAYE and UIF for you. No need to register." },
+  { path: "/payslip-template", title: "Free payslip template (Excel and Word)", description: "A payslip for South African employers that works out PAYE and UIF for you. No need to register." },
+  { path: "/domestic-worker-payslip-template", title: "Domestic worker payslip template (Excel)", description: "Type in the hours and rate. It works out overtime, Sunday pay and UIF, and checks the minimum wage." },
 ];
 
 export default function GuidesPage() {

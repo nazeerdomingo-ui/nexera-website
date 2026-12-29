@@ -67,7 +67,18 @@ export default function Page() {
       <p>Both show what an employee earned. An <strong>IRP5</strong> is used when tax was deducted. An <strong>IT3(a)</strong> is used when no tax was deducted, for example because the person earned less than the tax threshold. It includes a reason why.</p>
 
       <h2>When do employees get their IRP5?</h2>
-      <p>After the tax year ends in February, the employer sends the certificates to SARS with the yearly EMP501. See the <Link href="/guides/emp201-emp501-dates-2027">EMP501 dates</Link>. If you do not have yours, ask your employer first.</p>
+      <p>Employers must give the certificate within 60 days after the tax year ends in February, once SARS has accepted the yearly EMP501. If you leave the job, it is due within 14 days. See the <Link href="/guides/emp201-emp501-dates-2027">EMP501 dates</Link>.</p>
+
+      <h2>How to get your IRP5</h2>
+      <ol>
+        <li><strong>Ask your employer.</strong> The certificate comes from them, not from SARS. Many payroll systems let staff download it.</li>
+        <li><strong>Check your tax return.</strong> SARS uses the information from employers to fill in part of your ITR12. Log in to eFiling, open the return for the year and look for the amounts from your employer.</li>
+        <li><strong>Nothing there?</strong> Your employer may not have sent the EMP501 yet, or your ID or tax number may be wrong on it. Ask payroll to check both.</li>
+      </ol>
+      <p>If you worked for more than one employer in the year, you need a certificate from each one.</p>
+
+      <h2>IRP5 or payslip: what is the difference?</h2>
+      <p>A payslip shows one payday. An IRP5 shows the totals for the whole tax year and is used for your tax return. The gross pay and PAYE on your payslips for March to February should add up to the amounts on the IRP5.</p>
 
       <h2>What if an amount or code is wrong?</h2>
       <p>Only the employer can correct it. Compare the IRP5 with your payslips for March to February, then ask payroll to send SARS a corrected certificate. Do this before you submit your tax return.</p>
@@ -79,6 +90,7 @@ export default function Page() {
         <li>Add employer pension and medical aid as benefits.</li>
         <li>Make sure the certificates agree with the EMP201 returns you filed during the year.</li>
       </ul>
+      <p>Rather not do them yourself? IRP5 certificates are included in our <Link href="/payroll-outsourcing">payroll outsourcing</Link>.</p>
     </GuidePage>
   );
 }

@@ -16,6 +16,8 @@ export default function Page() {
     <GuidePage guide={g} intro="What the law says must be paid, a worked example, and how the tax works." sources={[
       ["Basic Conditions of Employment Act 75 of 1997, sections 35 to 41 (PDF)", "https://www.gov.za/sites/default/files/gcis_document/201409/a75-97.pdf"],
       ["SARS: Retirement lump sum and severance benefits", "https://www.sars.gov.za/tax-rates/income-tax/retirement-lump-sum-benefits/"],
+      ["Government Gazette 23732: Sectoral Determination 7, Domestic Worker Sector (PDF)", "https://www.gov.za/sites/default/files/gcis_document/201409/237320.pdf"],
+      ["Bowmans: Mutual separation agreements and UIF", "https://bowmanslaw.com/insights/south-africa-labour-court-warns-that-mutual-separation-agreements-should-not-be-dressed-up-as-dismissals/"],
       ["Department of Employment and Labour: Labour law amendment bills, February 2026", "https://www.labour.gov.za/labour-law-amendment-bills-and-notice-published-by-the-department-benefitting-employees-and-workers"],
     ]}>
       <p>A retrenched employee must get at least <strong>one week of pay for each completed year of service</strong>. This is called severance pay. On top of it comes notice pay, leave that was not taken, and normal pay up to the last day.</p>
@@ -41,6 +43,11 @@ export default function Page() {
       ]} />
       <p>See how to work out <Link href="/guides/notice-period">notice pay</Link> and <Link href="/guides/annual-leave-and-leave-pay">leave pay</Link>.</p>
 
+      <h2>Severance pay by years of service</h2>
+      <p>The formula is <strong>monthly salary × 12 ÷ 52 × completed years</strong>. These are the minimum amounts before notice and leave pay:</p>
+      <GuideTable head={["Monthly salary", "2 years", "5 years", "10 years"]} num={[1, 2, 3]} rows={[10000, 15000, 20000, 30000].map((m) => [<strong key={m}>{money(m, 0)}</strong>, ...[2, 5, 10].map((y) => money(cent((m * 12) / 52) * y))])} />
+      <p>Domestic workers who are retrenched also get at least one week for each completed year.</p>
+
       <h2>How is severance pay taxed?</h2>
       <p>Real severance pay has its own tax table. The first {money(550000, 0)} is tax free, but this limit is for your whole life. It is shared with lump sums you have already taken from pension or retirement funds.</p>
       <GuideTable head={["Total lump sums", "Tax"]} rows={[
@@ -65,7 +72,11 @@ export default function Page() {
         <li>The employee unreasonably refused another job the employer offered.</li>
       </ul>
 
-      <h2>Steps an employer must follow</h2>
+      <h2>What is a voluntary severance package?</h2>
+      <p>The employer offers a package and employees choose if they want to take it. It is often better than the legal minimum, because the person agrees to go.</p>
+      <p>Be careful with UIF. A retrenched person can claim, but <strong>do not assume that you can claim after a voluntary package</strong>. It has its own code on the UI19, and the Fund may refuse. Ask the UIF on 0800 030 007 before you sign.</p>
+
+      <h2>The retrenchment process, step by step</h2>
       <ol>
         <li>Give written notice that you are thinking about retrenchments, and why.</li>
         <li>Consult the affected employees or their union before you decide. Look for other options together.</li>

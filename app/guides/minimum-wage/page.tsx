@@ -15,6 +15,8 @@ export default function Page() {
   return (
     <GuidePage guide={g} intro="The current rate per hour, day, week and month, and what may change in March 2027." sources={[
       ["Acts Online: National minimum wage gazetted for 1 March 2026", "https://acts.co.za/news/blog/2026/02/national-minimum-wage-adjustments-2026"],
+      ["Department of Employment and Labour: Recommendation for the 2027 minimum wage", "https://www.labour.gov.za/national-minimum-wage-commission-recommendation-for-the-2027-minimum-wage"],
+      ["Basic Conditions of Employment Act, section 9A: Daily wage payment", "https://www.acts.co.za/basic/bcoe97_9a__daily_wage_payment"],
       ["TimesLIVE: Commission proposes an increase for 2027", "https://www.timeslive.co.za/news/south-africa/2026-12-02-commission-proposes-inflation-plus-1-minimum-wage-increase-for-2027/"],
       ["National Minimum Wage Act 9 of 2018 (PDF)", "https://www.gov.za/sites/default/files/gcis_document/201811/42060gon1303act9of2018.pdf"],
     ]}>
@@ -24,9 +26,14 @@ export default function Page() {
       <GuideTable head={["Hours a week", "Per week", "Per month"]} num={[1, 2]} rows={weeks.map(([label, h]) => [<strong key={label}>{label}</strong>, money(rate * h), money((rate * h * 52) / 12)])} />
       <p>A day of 8 hours is {money(rate * 8)} and a day of 9 hours is {money(rate * 9)}. The month is the week × 52 ÷ 12. These are amounts before UIF.</p>
 
+      <h2>Minimum wage for domestic workers</h2>
+      <p>Domestic workers get the same {money(rate)} an hour. For someone who works 8 hours a day:</p>
+      <GuideTable head={["Days a week", "Per week", "Per month"]} num={[1, 2]} rows={[1, 2, 3, 5].map((d) => [<strong key={d}>{d === 1 ? "1 day" : `${d} days`}</strong>, money(rate * 8 * d), money((rate * 8 * d * 52) / 12)])} />
+      <p>If a person works less than 4 hours on a day, you must still pay for <strong>4 hours</strong>, which is {money(rate * 4)}. This rule covers everyone who earns below the overtime threshold, not only domestic workers. Our free <Link href="/domestic-worker-payslip-template">domestic worker payslip</Link> checks the rate for you.</p>
+
       <h2>What will the minimum wage be in 2027?</h2>
       <p>It is <strong>not final yet</strong>. In December 2026 the National Minimum Wage Commission proposed an increase of inflation plus 1 percentage point from <strong>1 March 2027</strong>. The public can comment until 11 January 2027, and then the Minister decides.</p>
-      <GuideTable head={["If inflation is", "Increase", "New rate would be about"]} num={[1, 2]} rows={[3, 4, 5].map((i) => [`${i}%`, `${i + 1}%`, money(rate * (1 + (i + 1) / 100))])} />
+      <GuideTable head={["If inflation is", "Increase", "New rate about", "Per month, 45 hours a week"]} num={[1, 2, 3]} rows={[3, 4, 5].map((i) => [`${i}%`, `${i + 1}%`, money(rate * (1 + (i + 1) / 100)), money((rate * (1 + (i + 1) / 100) * 45 * 52) / 12)])} />
       <p>These are only examples to help you budget. Until 28 February 2027 the rate stays R30.23.</p>
 
       <h2>Rates for different workers</h2>

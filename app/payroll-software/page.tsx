@@ -82,6 +82,17 @@ export default function PayrollSoftwarePage() {
             </div>
             <p className="text-[15px]">*Per month, when the plan is full. The annual fee is spread over 12 months. See <Link href="/pricing">full pricing</Link>.</p>
 
+            <h2>How to choose the best payroll software in South Africa</h2>
+            <p>The best system is the one that fits your business. Check these points before you pay for any of them, including ours:</p>
+            <ul>
+              <li><strong>South African tax.</strong> Does it follow the SARS tables, and who updates them on 1 March?</li>
+              <li><strong>SARS and UIF files.</strong> Does it make the EMP201 figures, the IRP5 file for e@syFile and the UI19 file?</li>
+              <li><strong>Full price.</strong> Add yearly fees, extra users, charges for each payslip and support.</li>
+              <li><strong>Leave and overtime.</strong> Are they part of the payroll, or do you type them in?</li>
+              <li><strong>Your data.</strong> Can you download all your records if you leave?</li>
+              <li><strong>A real trial.</strong> Run one month next to your old system and compare the payslips.</li>
+            </ul>
+
             <h2>Which option suits your business?</h2>
             <h3>One or two employees</h3>
             <p>If every salary is the same each month, a spreadsheet may be enough for now. Our <Link href="/payslip-template">free payslip template</Link> works out PAYE and UIF for you.</p>
@@ -93,6 +104,10 @@ export default function PayrollSoftwarePage() {
             <h2>Common questions</h2>
             <h3>Is there free payroll software in South Africa?</h3>
             <p>You can use any NexEra plan free for 30 days. After that you need a paid plan. SARS also offers e@syFile Employer free of charge, but it is for submitting returns to SARS, not for running your monthly payroll.</p>
+            <h3>What is cloud payroll?</h3>
+            <p>It is payroll software that you use in a web browser. You do not install it or keep backups on your own computer, and you can open it from the office or from home.</p>
+            <h3>Is the cheapest payroll software good enough?</h3>
+            <p>It can be, if it handles SARS and UIF correctly. Compare the full cost for a year, and count the hours you spend on work the system does not do.</p>
             <h3>Can I use it for one employee?</h3>
             <p>Yes. The Starter plan covers 1 to 50 employees at the same price.</p>
             <h3>Do I need to know tax law?</h3>

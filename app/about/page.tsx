@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Nav from "@/components/nav";
 import Footer from "@/components/footer";
 import { CtaBand, PageHeader } from "@/components/brand";
@@ -43,6 +44,7 @@ export default function AboutPage() {
               <p className="text-lg leading-relaxed">
                 NexEra is a cloud-based payroll and people management platform. We handle PAYE, UIF, SDL, leave, payslips, EMP201 submissions, IRP5 certificates, and more — all in one place. Our platform is fully compliant with South African tax legislation and updated whenever SARS changes the rules.
               </p>
+              <p className="text-lg leading-relaxed mt-4">See our <Link href="/payroll-software" className="text-sea font-medium underline underline-offset-4 hover:text-ocean">payroll software</Link> and <Link href="/payroll-outsourcing" className="text-sea font-medium underline underline-offset-4 hover:text-ocean">payroll outsourcing services</Link>.</p>
             </div>
           </div>
         </section>

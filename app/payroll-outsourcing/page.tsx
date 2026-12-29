@@ -49,6 +49,14 @@ const steps = [
   { title: "We run the payroll", text: "We calculate the pay, send the payslips, prepare your reports and handle the EMP201 and UIF declarations." },
 ];
 
+/* What the monthly fee works out to for each employee, always worked out from the live prices */
+const perEmployee = [
+  { staff: 20, tier: outsourcingTiers[0] },
+  { staff: 50, tier: outsourcingTiers[0] },
+  { staff: 100, tier: outsourcingTiers[1] },
+  { staff: 200, tier: outsourcingTiers[2] },
+].map(({ staff, tier }) => ({ staff, fee: tier.price, each: `R${Math.round(Number(rand(tier.price)) / staff)}` }));
+
 export default function PayrollOutsourcingPage() {
   return (
     <>
@@ -60,8 +68,9 @@ export default function PayrollOutsourcingPage() {
         <section className="py-16 sm:py-20">
           <div className="max-w-6xl mx-auto px-5 sm:px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
             <div>
-              <h2 className="font-display text-3xl sm:text-4xl font-bold text-ink mb-4">What we do for you</h2>
-              <p className="text-lg leading-relaxed mb-7">Payroll outsourcing means another company runs your payroll every month. With NexEra, this is included:</p>
+              <h2 className="font-display text-3xl sm:text-4xl font-bold text-ink mb-4">What is payroll outsourcing?</h2>
+              <p className="text-lg leading-relaxed mb-7">Payroll outsourcing means another company runs your payroll every month. You send the changes, and they work out the pay, the tax and the payslips.</p>
+              <h3 className="font-display text-xl font-bold text-ink mb-4">Our payroll outsourcing services include</h3>
               <ul className="space-y-3.5">
                 {included.map((i) => <li key={i} className="flex gap-3 text-[17px] text-ink"><Icon name="check" className="w-5 h-5 mt-1 shrink-0 text-sea" />{i}</li>)}
               </ul>
@@ -94,6 +103,33 @@ export default function PayrollOutsourcingPage() {
 
         <section className="py-16 sm:py-20">
           <div className="article max-w-3xl mx-auto px-5 sm:px-6">
+            <h2>What does outsourced payroll cost per employee?</h2>
+            <p>Our fee depends on your company size, so the cost for each person drops as you fill your size band. These are the monthly fees above, divided by the number of employees:</p>
+            <div className="table-wrap">
+              <table>
+                <thead><tr><th>Employees</th><th className="num">Monthly fee</th><th className="num">About, per employee</th></tr></thead>
+                <tbody>
+                  {perEmployee.map((r) => <tr key={r.staff}><td>{r.staff}</td><td className="num">{r.fee}</td><td className="num"><strong>{r.each}</strong></td></tr>)}
+                </tbody>
+              </table>
+            </div>
+            <p>The one time setup fee is extra. If you have only a few employees, our <Link href="/pricing">software plans</Link> cost less, as long as someone has time to run the payroll.</p>
+
+            <h2>Is it worth outsourcing your payroll?</h2>
+            <h3>The benefits</h3>
+            <ul>
+              <li><strong>You get your time back.</strong> No calculations or payslips at month end.</li>
+              <li><strong>You know the cost.</strong> One fixed fee, with no charge for each payslip.</li>
+              <li><strong>Payroll carries on.</strong> It does not stop when your payroll person is on leave or resigns.</li>
+              <li><strong>Tax rules are followed for you.</strong> New PAYE tables and limits are our job to apply.</li>
+            </ul>
+            <h3>The downsides</h3>
+            <ul>
+              <li><strong>You must send changes on time.</strong> Late information means a late or wrong payroll.</li>
+              <li><strong>Another company holds staff information.</strong> Ask how it is protected before you sign.</li>
+              <li><strong>It costs more than software.</strong> You are paying for people to do the work.</li>
+            </ul>
+
             <h2>Outsource payroll or use software?</h2>
             <p>Both get your people paid. The difference is who does the work each month.</p>
             <div className="table-wrap">
@@ -109,10 +145,22 @@ export default function PayrollOutsourcingPage() {
             </div>
             <p>Want to do it yourself? Look at our <Link href="/payroll-software">payroll software for small businesses</Link>.</p>
 
-            <h2>Questions to ask any payroll company</h2>
+            <h2>How to switch to outsourced payroll</h2>
+            <p>The start of a month is the easiest time to move. The start of the tax year, 1 March, is the simplest of all, because there are no earlier pay figures to bring across. Have these ready:</p>
+            <ol>
+              <li>Your company details and your PAYE, UIF and SDL reference numbers.</li>
+              <li>A list of employees with their ID numbers, tax numbers, salaries and bank details.</li>
+              <li>What each person has earned and paid in tax since 1 March.</li>
+              <li>Leave balances for each person.</li>
+              <li>The last payslips from your old system, so that the first new payroll can be compared with them.</li>
+            </ol>
+            <p>Keep your old payroll records. Do not cancel the old system until the first new payroll has been checked.</p>
+
+            <h2>How to choose a payroll outsourcing company</h2>
+            <p>Ask these questions before you sign with any payroll company, including us:</p>
             <ul>
               <li>Is there a setup fee, a minimum fee or a charge for each payslip?</li>
-              <li>Are EMP201, EMP501 and IRP5s included, or billed as extras?</li>
+              <li>Are the <Link href="/guides/submit-emp201-efiling">EMP201</Link>, <Link href="/guides/emp201-emp501-dates-2027">EMP501</Link> and <Link href="/guides/irp5-codes">IRP5s</Link> included, or billed as extras?</li>
               <li>What is the deadline for sending monthly changes?</li>
               <li>How is your employees&apos; personal information protected under POPIA?</li>
               <li>Can you get all your payroll records if you leave?</li>

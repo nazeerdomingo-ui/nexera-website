@@ -80,6 +80,18 @@ const groups: Group[] = [
   },
 ];
 
+const resources = [
+  ["/salary-calculator", "Salary and PAYE calculator"],
+  ["/payslip-template", "Free payslip template"],
+  ["/domestic-worker-payslip-template", "Domestic worker payslip template"],
+  ["/guides/how-to-calculate-paye", "How to calculate PAYE"],
+  ["/guides/emp201-emp501-dates-2027", "EMP501 deadline 2027 and EMP201 dates"],
+  ["/guides/irp5-codes", "IRP5 codes explained"],
+  ["/guides/minimum-wage", "Minimum wage 2026 and 2027"],
+  ["/guides/ui19-form", "UI19 form and UIF documents"],
+  ["/guides/annual-leave-and-leave-pay", "Annual leave days and leave pay"],
+];
+
 const previewPlans = plans.map((p) => ({ ...p, tag: p.trial ? "30 days free" : p.popular ? "Most popular" : undefined }));
 
 export default function Home() {
@@ -134,6 +146,20 @@ export default function Home() {
               <p className="text-lg text-[#e3f2fb] leading-relaxed">Let NexEra manage it for you — we handle everything end to end, from {outsourcingFrom} a month.</p>
             </div>
             <Link href="/payroll-outsourcing" className="btn btn-line text-lg shrink-0">See payroll outsourcing</Link>
+          </div>
+        </section>
+
+        {/* Free tools and guides */}
+        <section className="py-20 sm:py-24">
+          <div className="max-w-6xl mx-auto px-5 sm:px-6">
+            <h2 className="font-display text-3xl sm:text-4xl font-bold text-ink mb-4">Free payroll tools and guides</h2>
+            <p className="text-lg max-w-2xl leading-relaxed mb-10">Straight answers for South African employers and employees. No need to register.</p>
+            <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-1">
+              {resources.map(([href, label]) => (
+                <li key={href} className="border-b border-line"><Link href={href} className="block py-3.5 text-[17px] text-sea font-medium hover:text-ocean">{label}</Link></li>
+              ))}
+            </ul>
+            <Link href="/guides" className="btn btn-line mt-9">See all payroll guides</Link>
           </div>
         </section>
 

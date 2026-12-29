@@ -25,8 +25,8 @@ export default function Page() {
           <tbody>
             <tr><td><strong>PAYE</strong></td><td>An employee earns more than the tax threshold. For someone under 65 that is R99 000 a year, or R8 250 a month, in 2026/27.</td><td>SARS</td></tr>
             <tr><td><strong>UIF</strong></td><td>You employ someone for 24 hours a month or more.</td><td>SARS, if you register for PAYE or SDL. Otherwise the UIF.</td></tr>
-            <tr><td><strong>SDL</strong></td><td>You expect to pay more than R500 000 in salaries over the next 12 months.</td><td>SARS</td></tr>
-            <tr><td><strong>COIDA</strong></td><td>You have employees. It covers injuries at work.</td><td>Compensation Fund</td></tr>
+            <tr><td><strong>SDL</strong></td><td>You expect to pay more than R500 000 in salaries over the next 12 months. See <Link href="/guides/what-is-sdl">what SDL is</Link>.</td><td>SARS</td></tr>
+            <tr><td><strong>COIDA</strong></td><td>You have employees. It covers injuries at work. See <Link href="/guides/coida-registration">how to register for COIDA</Link>.</td><td>Compensation Fund</td></tr>
           </tbody>
         </table>
       </div>
@@ -42,7 +42,7 @@ export default function Page() {
         <li>Check that PAYE says Yes. Choose Yes or No for SDL. UIF is added when you register for PAYE.</li>
         <li>Pick your business activity code, check your details and submit.</li>
       </ol>
-      <p>SARS may ask for a face check or supporting documents before it approves the registration. You then get a PAYE reference number, which goes on your EMP201 and on every tax certificate.</p>
+      <p>SARS may ask for a face check or supporting documents before it approves the registration. Its notice lists the documents it wants, and you have 21 days to send them. You then get a PAYE reference number, which goes on your EMP201 and on every tax certificate.</p>
 
       <h2>How to register for UIF as an employer</h2>
       <p>There are two parts, and many new employers miss the second one.</p>
@@ -50,6 +50,16 @@ export default function Page() {
       <p>If you are registered with SARS for PAYE or SDL, you pay UIF to SARS with your monthly EMP201. If you are not, you register with and pay the UIF directly, for example on uFiling.</p>
       <h3>2. Telling the UIF who works for you</h3>
       <p>Paying SARS does not tell the UIF who your employees are. You also register as an employer with the UIF, using form UI8 or <a href="https://ufiling.labour.gov.za">uFiling</a>, and declare your employees by the 7th of each month. The declaration is called the UI19. Without it, an employee can struggle to claim later.</p>
+
+      <h2>How to register a domestic worker for UIF</h2>
+      <p>If someone works in your home for 24 hours a month or more, you must register, even with only one worker. Most households do not pay PAYE, so they register with the UIF directly:</p>
+      <ol>
+        <li>Register as a domestic employer on <a href="https://ufiling.labour.gov.za">uFiling</a>, or at a labour centre.</li>
+        <li>Add the worker, with the ID number, start date, pay and hours.</li>
+        <li>Deduct 1% from the wage, add 1% yourself and pay both to the UIF.</li>
+        <li>Declare the worker by the 7th of each month.</li>
+      </ol>
+      <p>You must give this worker a payslip too. Our <Link href="/domestic-worker-payslip-template">domestic worker payslip template</Link> works out the UIF. You also need to <Link href="/guides/coida-registration">register for COIDA</Link>.</p>
 
       <h2>How much does each one cost?</h2>
       <p>For an employee who earns R15 000 a month, is under 65 and has no medical aid:</p>

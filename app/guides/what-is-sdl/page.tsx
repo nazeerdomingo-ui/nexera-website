@@ -21,7 +21,7 @@ export default function Page() {
       <h2>Who pays SDL, the employer or the employee?</h2>
       <p>The employer pays all of it. If SDL is on your payslip, it should be under employer contributions, for information only. It should not make your take home pay smaller.</p>
 
-      <h2>Which employers must pay?</h2>
+      <h2>What is the SDL threshold for 2027?</h2>
       <p>You must register and pay if you expect your total salaries to be <strong>more than {money(500000, 0)} over the next 12 months</strong>. That is about {money(41667, 0)} a month for all staff together.</p>
       <p>These employers do not pay:</p>
       <ul>
@@ -40,6 +40,9 @@ export default function Page() {
       ]} />
       <p>This business pays {money(total * 12, 0)} in salaries a year, which is over the limit, so it pays {money(total / 100)} a month.</p>
 
+      <h2>Do you pay SDL if your payroll is small?</h2>
+      <p>No, as long as you do not expect to pay more than {money(500000, 0)} in the next 12 months. Check again when you hire someone or give increases. For example, two people at {money(20000, 0)} a month cost {money(480000, 0)} a year, so no SDL is due. A third person takes you over the limit.</p>
+
       <h2>SDL, UIF and PAYE compared</h2>
       <GuideTable head={["", "Who pays", "How much"]} rows={[
         [<strong key="a">SDL</strong>, "Employer only", "1% of pay, with no upper limit"],
@@ -52,6 +55,9 @@ export default function Page() {
 
       <h2>How do you register?</h2>
       <p>You register on SARS eFiling, in the same place as PAYE and UIF. Our guide shows <Link href="/guides/register-for-paye-and-uif">how to register as an employer</Link>.</p>
+
+      <h2>What is an SDL number?</h2>
+      <p>It is the reference number SARS gives an employer who registers for SDL. It starts with the letter L. You need it for your EMP201 and when you apply to your SETA for grants. Employees do not have an SDL number.</p>
 
       <h2>Can you get some of the money back?</h2>
       <p>Employers who pay SDL can apply to their SETA for training grants. Each SETA has its own forms and closing dates, so ask yours early in the year.</p>
