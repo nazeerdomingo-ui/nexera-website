@@ -1,10 +1,8 @@
 import Nav from "@/components/nav";
-import Footer from "@/components/footer";
-import { CtaBand, PageHeader } from "@/components/brand";
 import JsonLd from "@/components/json-ld";
 import TourVideo from "@/components/tour-video";
 import { ORG_ID, SITE, pageMeta } from "@/lib/seo";
-import { TOUR, chapters } from "@/lib/tutorial";
+import { TOUR } from "@/lib/tutorial";
 
 const description = "Watch NexEra in 2 minutes: add employees, run payroll, send payslips, approve leave and prepare SARS returns, shown step by step on the real system.";
 
@@ -21,22 +19,18 @@ const video = {
   contentUrl: SITE + TOUR.wide,
   inLanguage: "en",
   publisher: { "@id": ORG_ID },
-  transcript: chapters.map((c) => `${c.title}. ${c.text}`).join(" "),
 };
 
+/* Only the menu and the video, sized to fit the screen without scrolling */
 export default function TutorialPage() {
   return (
     <>
       <JsonLd data={video} />
       <Nav />
-      <main>
-        <PageHeader title="See how NexEra works" subtitle="Every main feature in just over 2 minutes, shown on the real system." />
-        <section className="max-w-6xl mx-auto px-5 sm:px-6 py-12 sm:py-16 mb-8">
-          <TourVideo />
-        </section>
-        <CtaBand title="Ready to try it yourself?" text="Try any NexEra plan free for 30 days." action="Get started" />
+      <main className="relative mt-18 h-[calc(100dvh-4.5rem)] bg-sky">
+        <h1 className="sr-only">NexEra tutorial video</h1>
+        <TourVideo />
       </main>
-      <Footer />
     </>
   );
 }

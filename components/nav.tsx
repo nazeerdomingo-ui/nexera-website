@@ -43,14 +43,17 @@ export default function Nav() {
         <div className="hidden lg:flex items-center gap-0.5">
           {links.map(({ href, label }) => (
             <Link key={href} href={href}
-              className={`text-[15px] font-medium px-3 py-2 rounded-full transition-colors ${(pathname === href || (href !== "/" && pathname.startsWith(href + "/"))) ? "text-ocean bg-sky" : "text-ink hover:text-ocean"}`}>
+              className={`text-[15px] font-medium px-2 py-2 rounded-full transition-colors ${(pathname === href || (href !== "/" && pathname.startsWith(href + "/"))) ? "text-ocean bg-sky" : "text-ink hover:text-ocean"}`}>
               {label}
             </Link>
           ))}
           <a href="https://app.nexerapayroll.co.za/login"
-            className="btn btn-line ml-3 !min-h-[42px] !py-1.5 !px-5 text-[15px]">
+            className="btn btn-line ml-2 !min-h-[42px] !py-1.5 !px-4 text-[15px]">
             Login
           </a>
+          <Link href="/get-the-app" className="btn bg-ocean text-white hover:bg-ink ml-1.5 !min-h-[42px] !py-1.5 !px-4 text-[15px] whitespace-nowrap">
+            Get the app
+          </Link>
         </div>
 
         {/* Mobile menu button */}
@@ -74,6 +77,9 @@ export default function Nav() {
             className="btn btn-line w-full mt-2">
             Login
           </a>
+          <Link href="/get-the-app" onClick={() => setOpen(false)} className="btn bg-ocean text-white hover:bg-ink w-full mt-2">
+            Get the app
+          </Link>
         </div>
       )}
     </nav>

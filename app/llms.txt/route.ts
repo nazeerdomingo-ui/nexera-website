@@ -34,6 +34,7 @@ ${outsourcingTiers.map((t) => `- ${t.employees}: ${t.price} ${t.note}. Once off 
 - [Payroll outsourcing](${SITE}/payroll-outsourcing): what is included, how it works and prices
 - [Pricing](${SITE}/pricing): all plans, features and fees
 - [Video tutorial](${SITE}/tutorial): a 2 minute video of every main feature
+- [Get the app](${SITE}/get-the-app): how to install NexEra on Windows, Mac, Android and iPhone
 - [About NexEra](${SITE}/about): key facts about the company
 - [Contact](${SITE}/contact): phone, email and enquiry form
 
