@@ -3,6 +3,7 @@ import { LogoMark, Wordmark } from "@/components/brand";
 
 const links = [
   ["/payroll-software", "Payroll software"], ["/payroll-outsourcing", "Payroll outsourcing"], ["/pricing", "Pricing"],
+  ["/tutorial", "Video tutorial"],
   ["/guides", "Payroll guides"], ["/salary-calculator", "Salary calculator"], ["/payslip-template", "Free payslip template"], ["/domestic-worker-payslip-template", "Domestic worker payslip"], ["/about", "About"], ["/contact", "Contact"], ["/privacy", "Privacy notice"],
 ];
 

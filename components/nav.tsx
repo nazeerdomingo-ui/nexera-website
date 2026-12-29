@@ -21,6 +21,7 @@ export default function Nav() {
     { href: "/payroll-software", label: "Software" },
     { href: "/payroll-outsourcing", label: "Outsourcing" },
     { href: "/pricing", label: "Pricing" },
+    { href: "/tutorial", label: "Tutorial" },
     { href: "/guides", label: "Guides" },
     { href: "/about", label: "About" },
     { href: "/contact", label: "Contact" },
