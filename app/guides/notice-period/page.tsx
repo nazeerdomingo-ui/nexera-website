@@ -37,7 +37,7 @@ export default function Page() {
       <p>If the contract gives a calendar month, then the contract applies, because it gives more than the minimum. A contract cannot give less than the law, and it cannot ask the employee for longer notice than the employer must give.</p>
 
       <h2>Must notice be in writing?</h2>
-      <p>Yes, unless the employee cannot read or write. A dated letter or email is enough. Say what the last working day will be.</p>
+      <p>Yes, unless the employee cannot read or write. A dated letter or email is enough. Say what the last working day will be. You can copy our free <Link href="/guides/resignation-letter">resignation letter</Link>.</p>
 
       <h2>Example: when is the last day?</h2>
       <p>Thandi has worked for three years and resigns in writing on Friday 5 March 2027. Counting 28 days from the next day, her notice ends on <strong>Friday 2 April 2027</strong>. If her contract says one calendar month, use the rule in the contract instead.</p>

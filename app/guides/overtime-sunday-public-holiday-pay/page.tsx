@@ -1,6 +1,7 @@
 import Link from "next/link";
 import GuidePage, { GuideTable } from "@/components/guide-page";
 import { guide } from "@/lib/guides";
+import { holidays2027 } from "@/lib/holidays";
 import { money } from "@/lib/salary";
 import { pageMeta } from "@/lib/seo";
 
@@ -11,13 +12,6 @@ const salary = 20000;
 const hourly = (hours: number) => (salary * 12) / (52 * hours);
 const h = hourly(45), day = h * 9;
 const cent = (n: number) => Math.round(n * 100) / 100;
-const holidays = [
-  ["Friday 1 January", "New Year's Day"], ["Sunday 21 March", "Human Rights Day"], ["Monday 22 March", "Public holiday, as the 21st is a Sunday"],
-  ["Friday 26 March", "Good Friday"], ["Monday 29 March", "Family Day"], ["Tuesday 27 April", "Freedom Day"], ["Saturday 1 May", "Workers' Day"],
-  ["Wednesday 16 June", "Youth Day"], ["Monday 9 August", "National Women's Day"], ["Friday 24 September", "Heritage Day"],
-  ["Thursday 16 December", "Day of Reconciliation"], ["Saturday 25 December", "Christmas Day"], ["Sunday 26 December", "Day of Goodwill"], ["Monday 27 December", "Public holiday, as the 26th is a Sunday"],
-];
-
 export default function Page() {
   return (
     <GuidePage guide={g} intro="The rates in the law, how to get the hourly rate, and examples you can copy." sources={[
@@ -75,8 +69,8 @@ export default function Page() {
       <p>Yes, if you both agree. For each hour of overtime you can give 90 minutes of paid time off. Or pay the normal rate for the hour and add 30 minutes of paid time off.</p>
 
       <h2>Public holidays in 2027</h2>
-      <GuideTable head={["Date", "Holiday"]} rows={holidays} />
-      <p>When a public holiday falls on a Sunday, the Monday is a public holiday too. When it falls on a Saturday, it does not move. Government can also add a day, for example for an election.</p>
+      <GuideTable head={["Date", "Holiday"]} rows={holidays2027} />
+      <p>When a public holiday falls on a Sunday, the Monday is a public holiday too. When it falls on a Saturday, it does not move. Government can also add a day, for example for an election. Plan your long weekends with our page on <Link href="/guides/public-holidays-2027">public holidays in 2027</Link>.</p>
 
       <h2>Is overtime taxed?</h2>
       <p>Yes. Overtime is added to the salary and PAYE is worked out on the total. There is no special overtime tax, but a higher total can move part of the pay into a higher tax row. You can test it with the <Link href="/salary-calculator">salary calculator</Link>.</p>

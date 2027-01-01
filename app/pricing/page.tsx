@@ -44,6 +44,12 @@ const outsourcingSteps: { title: string; desc: string; icon: IconName }[] = [
   { title: "We Report", desc: "Payslips distributed and management reports delivered — nothing for you to do.", icon: "chart" },
 ];
 
+const feeCovers: { title: string; desc: string; icon: IconName }[] = [
+  { title: "Setup", desc: "We set up your company, pay rules, leave and user access, so that you start with everything in place.", icon: "clipboard" },
+  { title: "Moving your data", desc: "We bring your employees and this year's pay history over from your old system or spreadsheets.", icon: "folder" },
+  { title: "Dedicated support", desc: "You get help from people who know payroll and your company, all year round.", icon: "headset" },
+];
+
 export default function PricingPage() {
   return (
     <>
@@ -78,6 +84,22 @@ export default function PricingPage() {
                   <a href="/contact" className={`btn mt-6 !px-3 ${plan.popular || plan.trial ? "btn-sun" : "btn-line"}`}>{plan.trial ? "Start free trial" : "Get started"}</a>
                 </div>
               ))}
+            </div>
+
+            <div className="card mt-10 p-7 sm:p-10">
+              <h3 className="font-display text-2xl font-bold text-ink mb-2">What does the annual service fee cover?</h3>
+              <p className="text-[#40586a] max-w-3xl leading-relaxed mb-8">The monthly price pays for the software. The annual fee pays for the people behind it. It is one amount a year for the whole company, not for each employee.</p>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                {feeCovers.map((item) => (
+                  <div key={item.title} className="flex gap-4">
+                    <IconTile name={item.icon} />
+                    <div>
+                      <h4 className="font-display font-bold text-ink text-lg mb-1">{item.title}</h4>
+                      <p className="leading-relaxed text-[#40586a]">{item.desc}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </section>

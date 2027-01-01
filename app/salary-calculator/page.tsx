@@ -9,8 +9,8 @@ import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta(
   "/salary-calculator",
-  "Salary Calculator South Africa 2026/27: Take Home Pay | NexEra",
-  "Free South African salary calculator. See PAYE, UIF, take home pay and the cost to the employer with the 2026/27 SARS tax tables. No sign up needed.",
+  "Salary Tax Calculator South Africa 2027: PAYE, Net Pay | NexEra",
+  "Free income tax and PAYE calculator for South Africa. See your tax, UIF, net salary and the cost to the employer with the 2026/27 SARS tables. No sign up.",
 );
 
 const salaries = [10000, 15000, 20000, 25000, 30000, 35000, 40000, 50000, 60000, 80000, 100000];
@@ -20,7 +20,7 @@ export default function SalaryCalculatorPage() {
     <>
       <Nav />
       <main>
-        <PageHeader title="Salary calculator for South Africa" subtitle="Type in a monthly salary to see the PAYE, UIF and take home pay for the 2026/27 tax year." />
+        <PageHeader title="Salary and tax calculator for South Africa" subtitle="Type in a monthly salary to see the PAYE, UIF and take home pay for the 2026/27 tax year." />
         <section className="max-w-5xl mx-auto px-5 sm:px-6 pt-12 sm:pt-16"><SalaryCalculator /></section>
         <article className="article max-w-3xl mx-auto px-5 sm:px-6 py-14 sm:py-20">
           <h2>How much tax will I pay on my salary?</h2>

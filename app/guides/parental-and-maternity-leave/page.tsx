@@ -47,6 +47,19 @@ export default function Page() {
 
       <h2>Is maternity leave paid in South Africa?</h2>
       <p>The law does not make the employer pay. Many employers pay all or part of the salary, so read the contract or policy. An employee who contributes to UIF can claim from the fund. UIF counts pay only up to {money(17712, 0)} a month, so people who earn more get a smaller share of their salary.</p>
+      <h2>How much does UIF pay for maternity leave?</h2>
+      <p>UIF pays <strong>66% of your salary for up to 17.32 weeks</strong>, which is about 121 days.</p>
+      <GuideTable head={["Monthly salary", "UIF for 30 days", "UIF for 121 days"]} rows={[5000, 8000, 12000, 17712].map((s) => {
+        const d = (s * 12 * 0.66) / 365;
+        return [s === 17712 ? "R17 712 or more" : money(s, 0), money(d * 30), <strong key={s}>{money(d * 121)}</strong>];
+      })} />
+      <ul>
+        <li>You must have been in a job for at least 13 weeks before you apply.</li>
+        <li>You can apply before the birth, and up to 12 months after it.</li>
+        <li>If your employer also pays you, the two together may not be more than your normal pay.</li>
+        <li>It does not use up your unemployment days.</li>
+      </ul>
+      <p>For parental benefits, the UIF law still says 10 days in a row, also at 66%. You can work out unemployment benefits with our <Link href="/guides/uif-benefits-calculator">UIF calculator</Link>.</p>
       <p>The court changed the leave but not the UIF law. This means the time a parent may take off and the time UIF will pay for can differ, mainly for fathers. Ask UIF what it will pay before you plan.</p>
 
       <h2>How much notice must you give?</h2>

@@ -46,6 +46,16 @@ export default function Page() {
       <p>You can claim if you were dismissed or retrenched, if your fixed term contract ended, or if the employer went insolvent. You must be registered as a work seeker and be able to work. Someone who simply resigned normally cannot claim.</p>
       <p>The law allows 12 months to apply, but government tells people to claim within six months. Do it as soon as you can. The employer must have sent the <Link href="/guides/ui19-form">UI19 form</Link>.</p>
 
+      <h2>How to claim UIF, step by step</h2>
+      <ol>
+        <li>Ask your employer for the UI19 and a certificate of service.</li>
+        <li>Register as a work seeker at a labour centre.</li>
+        <li>Get the bank form UI2.8 stamped by your bank. Have your ID and last six payslips ready.</li>
+        <li>Apply on <a href="https://uifonline.labour.gov.za/uifOnline/">UIF Online</a> or at a labour centre.</li>
+        <li>Report on the dates they give you, so that the payments continue.</li>
+      </ol>
+      <p>To check your claim or how many days you have left, sign in on UIF Online. There is no fixed time for approval. Most delays come from missing employer declarations, so check that first.</p>
+
       <h2>UIF when working hours are cut</h2>
       <p>You may also claim if you still have a job but your hours and pay were reduced. Your income must fall below what UIF would have paid if you had lost the job, and you need enough days saved up.</p>
 

@@ -58,6 +58,9 @@ export default function Page() {
       <h2>Can you be sick during annual leave or notice?</h2>
       <p>Annual leave may not run at the same time as sick leave, so send the medical certificate to the employer. Sick leave can run during a <Link href="/guides/notice-period">notice period</Link>.</p>
 
+      <h2>What if your child is sick?</h2>
+      <p>Your own sick leave is only for when you are ill. For a sick child, use <Link href="/guides/family-responsibility-leave">family responsibility leave</Link>, which is 3 paid days a year.</p>
+
       <h2>For employers</h2>
       <ul>
         <li>record every sick day, with the certificate</li>
