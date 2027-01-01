@@ -3,9 +3,9 @@
 import { useState } from "react";
 import { money, pay, type Age } from "@/lib/salary";
 
-const field = "w-full h-12 rounded-xl border border-line bg-white px-4 text-ink text-lg focus:outline-none focus:border-ocean focus:ring-2 focus:ring-ocean/30";
+export const field = "w-full h-12 rounded-xl border border-line bg-white px-4 text-ink text-lg focus:outline-none focus:border-ocean focus:ring-2 focus:ring-ocean/30";
 /* Accepts R25 000, 25,000 and 25000,50: a comma before the last one or two digits means cents */
-const amount = (s: string) => Math.min(Number(s.trim().replace(/,(\d{1,2})$/, ".$1").replace(/[^\d.]/g, "")) || 0, 99_999_999);
+export const amount = (s: string) => Math.min(Number(s.trim().replace(/,(\d{1,2})$/, ".$1").replace(/[^\d.]/g, "")) || 0, 99_999_999);
 
 export default function SalaryCalculator() {
   const [salary, setSalary] = useState("25000");

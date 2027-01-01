@@ -85,7 +85,7 @@ export default function Page() {
 
       <h2>For employers: avoid common mistakes</h2>
       <ul>
-        <li>Put a bonus under 3605, not 3601.</li>
+        <li>Put a bonus under 3605, not 3601. See <Link href="/guides/bonus-tax">how a bonus is taxed</Link>.</li>
         <li>Show the full travel allowance under 3701, even though only part of it is taxed every month.</li>
         <li>Add employer pension and medical aid as benefits.</li>
         <li>Make sure the certificates agree with the EMP201 returns you filed during the year.</li>

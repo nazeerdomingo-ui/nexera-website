@@ -33,7 +33,7 @@ export default function Page() {
       <h2>Can an employer force you to take leave?</h2>
       <p>Often, yes. If there is no agreement, the employer can choose the dates, for example a shutdown in December. Tell staff early, and put the shutdown in the contract. These limits apply:</p>
       <ul>
-        <li>Annual leave cannot be forced during the notice period, sick leave or maternity leave.</li>
+        <li>Annual leave cannot be forced during the notice period, <Link href="/guides/sick-leave">sick leave</Link> or <Link href="/guides/parental-and-maternity-leave">maternity leave</Link>.</li>
         <li>Public holidays inside the shutdown do not count as leave days.</li>
         <li>If someone does not have enough days, agree in writing how the rest will be handled.</li>
       </ul>

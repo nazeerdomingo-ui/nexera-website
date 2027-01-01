@@ -7,6 +7,30 @@ export type Guide = { path: string; topic: (typeof topics)[number]["id"]; title:
 
 export const guides: Guide[] = [
   {
+    path: "/guides/bonus-tax",
+    topic: "tax",
+    title: "Bonus tax in South Africa: what is left of your 13th cheque?",
+    metaTitle: "Bonus Tax Calculator South Africa 2027: 13th Cheque | NexEra",
+    description: "Free bonus tax calculator for South Africa. See the PAYE on a bonus or 13th cheque, what you take home, and how to calculate it with the SARS method.",
+    published: "2027-01-01", updated: "2027-01-01",
+  },
+  {
+    path: "/guides/parental-and-maternity-leave",
+    topic: "work",
+    title: "Maternity and parental leave in South Africa: the new rules",
+    metaTitle: "Maternity and Parental Leave South Africa 2027 | NexEra",
+    description: "Maternity and paternity leave changed in October 2025. See how many months each parent gets, how to share it, who pays, UIF and the notice you must give.",
+    published: "2027-01-01", updated: "2027-01-01",
+  },
+  {
+    path: "/guides/sick-leave",
+    topic: "work",
+    title: "Sick leave in South Africa: days, doctor's notes and pay",
+    metaTitle: "Sick Leave South Africa: How Many Days and Rules | NexEra",
+    description: "How many sick days you get in South Africa, the first six months, when a doctor's note is needed, Mondays and Fridays, and what happens when days run out.",
+    published: "2027-01-01", updated: "2027-01-01",
+  },
+  {
     path: "/guides/cost-to-company",
     topic: "tax",
     title: "What does cost to company (CTC) mean?",
