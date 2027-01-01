@@ -7,6 +7,38 @@ export type Guide = { path: string; topic: (typeof topics)[number]["id"]; title:
 
 export const guides: Guide[] = [
   {
+    path: "/guides/uif-benefits-calculator",
+    topic: "work",
+    title: "UIF calculator: how much will you get and for how long?",
+    metaTitle: "UIF Calculator South Africa 2027: How Much Will I Get? | NexEra",
+    description: "Free UIF calculator for South Africa. See how much UIF pays each month, how many days you can claim, who qualifies and the rules for domestic workers.",
+    published: "2027-01-01", updated: "2027-01-01",
+  },
+  {
+    path: "/guides/employment-contract-template",
+    topic: "work",
+    title: "Employment contract template for South Africa (free Word download)",
+    metaTitle: "Employment Contract Template South Africa: Free Word | NexEra",
+    description: "Free employment contract template for South Africa in Word. See what the law says must be in a contract, what it may not say, and how long to keep it.",
+    published: "2027-01-01", updated: "2027-01-01",
+  },
+  {
+    path: "/guides/night-shift-allowance",
+    topic: "work",
+    title: "Night shift allowance in South Africa: what must be paid?",
+    metaTitle: "Night Shift Allowance South Africa 2027: Rates and Law | NexEra",
+    description: "Is there a fixed night shift allowance in South Africa? See what the law says about pay after 18:00, transport, health checks and who is not covered.",
+    published: "2027-01-01", updated: "2027-01-01",
+  },
+  {
+    path: "/guides/garnishee-orders-and-salary-deductions",
+    topic: "work",
+    title: "Garnishee orders and salary deductions: what is allowed?",
+    metaTitle: "Garnishee Order Rules South Africa: 25% Salary Limit | NexEra",
+    description: "What may an employer deduct from your salary in South Africa? See the 25% limit on garnishee orders, maintenance, damage and loss, and employer duties.",
+    published: "2027-01-01", updated: "2027-01-01",
+  },
+  {
     path: "/guides/bonus-tax",
     topic: "tax",
     title: "Bonus tax in South Africa: what is left of your 13th cheque?",
